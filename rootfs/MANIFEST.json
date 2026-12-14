@@ -1,0 +1,82 @@
+{
+  "schema": "omaps4-mirror/1",
+  "file": "omarchy-ps4-rootfs.tar.xz",
+  "target": "/user/home/omarchy-ps4-rootfs.tar.xz",
+  "size": 793080268,
+  "sha256": "1d8d7ed2b3d0ff84096f621d72796a2276bc73b2d586f71a529c7460d43d7199",
+  "chunk_bytes": 67108864,
+  "parts": [
+    {
+      "part": "omarchy-ps4-rootfs.tar.xz.part-00",
+      "offset": 0,
+      "size": 67108864,
+      "sha256": "97ac5e1a8c890f6de2363703e6aab5b93b02d8821dc104716b2e9214d5c67cbd"
+    },
+    {
+      "part": "omarchy-ps4-rootfs.tar.xz.part-01",
+      "offset": 67108864,
+      "size": 67108864,
+      "sha256": "4f8dbeb99f5aabc9dabcbd7c72ac64f8b297b767c6e3b96ced8f7498650e8f67"
+    },
+    {
+      "part": "omarchy-ps4-rootfs.tar.xz.part-02",
+      "offset": 134217728,
+      "size": 67108864,
+      "sha256": "02d63a2c64aeb0d35445dd0a3420d0930d90a7c13be77f9494acb72ee6b0bf29"
+    },
+    {
+      "part": "omarchy-ps4-rootfs.tar.xz.part-03",
+      "offset": 201326592,
+      "size": 67108864,
+      "sha256": "f3170580d20b31d6312564aa2af5563710c30496d3cb723bbe57d3615b398922"
+    },
+    {
+      "part": "omarchy-ps4-rootfs.tar.xz.part-04",
+      "offset": 268435456,
+      "size": 67108864,
+      "sha256": "3916e47acc5947785da5fa794a3d579180925f638248c39174e48374f2500753"
+    },
+    {
+      "part": "omarchy-ps4-rootfs.tar.xz.part-05",
+      "offset": 335544320,
+      "size": 67108864,
+      "sha256": "aebc9b8e1a3c3e525db0e40365f2a6c87e15ba85c5a38ea0095bb2cd1ffbcc86"
+    },
+    {
+      "part": "omarchy-ps4-rootfs.tar.xz.part-06",
+      "offset": 402653184,
+      "size": 67108864,
+      "sha256": "17855a8a4a4da447f6263725c066c36f36576ccb29a37ba86916428fc83a74bd"
+    },
+    {
+      "part": "omarchy-ps4-rootfs.tar.xz.part-07",
+      "offset": 469762048,
+      "size": 67108864,
+      "sha256": "36c4adb15837b9a4682be23fd7d3bcc43c5a3598cecc26e12cd2f88300085904"
+    },
+    {
+      "part": "omarchy-ps4-rootfs.tar.xz.part-08",
+      "offset": 536870912,
+      "size": 67108864,
+      "sha256": "7be949be265c10a19c3eb07bb58ea0fd370305e570e1543948a9853d4a1f6aa2"
+    },
+    {
+      "part": "omarchy-ps4-rootfs.tar.xz.part-09",
+      "offset": 603979776,
+      "size": 67108864,
+      "sha256": "8e3f6825dc9bbf7aca8debb7551278b32e99e40556b96bcd18c1eb47a0e1a828"
+    },
+    {
+      "part": "omarchy-ps4-rootfs.tar.xz.part-10",
+      "offset": 671088640,
+      "size": 67108864,
+      "sha256": "58afdee80cb079a87385b9c3e591e8573e5b7fb4f6ada60d52c9aa1659403bab"
+    },
+    {
+      "part": "omarchy-ps4-rootfs.tar.xz.part-11",
+      "offset": 738197504,
+      "size": 54882764,
+      "sha256": "926d8eabb5ee571d1b4c1c71250b5f68bf0b4991e6cb762e18105ae3d2a2b491"
+    }
+  ]
+}
