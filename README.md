@@ -21,6 +21,8 @@ sha256sum /tmp/omarchy-ps4-rootfs.tar.xz
 
 The portal uses `https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/...` because GitHub Pages is too small for 793 MB and GitHub Release asset downloads do not send the CORS headers the browser streaming flow needs.
 
+For a manual single-file download, use the [rootfs-2026-12-14 release](https://github.com/girnarholdings/OmaPS4-mirror/releases/tag/rootfs-2026-12-14) (the archive is attached there as well).
+
 ## Credits and licenses
 
 OmaPS4-authored code and artwork are MIT-licensed. The root filesystem is built from Arch Linux and Omarchy packages; those components retain their own licenses and copyrights. See `THIRD_PARTY_NOTICES.md` for the OmaPS4 license/credit table. The archive contains the corresponding package metadata and license files where upstream packages provide them.
