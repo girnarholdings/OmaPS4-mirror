@@ -255,7 +255,7 @@
   }
 
   // Fetch one URL as bytes. Used for single files and for each rootfs mirror
-  // part. Only one part (64 MiB) is ever held in memory at a time; the full
+  // part. Only one part (4 MiB) is ever held in memory at a time; the full
   // 575 MB image is never buffered in the browser.
   function fetchUrlBytes(url, label, expectedSize, onProgress, timeoutMs) {
     return new Promise(function (resolve, reject) {

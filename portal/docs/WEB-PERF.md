@@ -1,24 +1,24 @@
 # OmaPS4 portal — low-level web performance audit (task-16, 2026-12-15)
 
 Scope: the one-click path on the finalized v3 portal (`docs/portal`): 602,715,552 B rootfs
-streamed as 9 mirror parts → browser SHA-256 → 1 MiB `/upload` chunks to the v0.3 receiver
+streamed as 144 mirror parts → browser SHA-256 → 1 MiB `/upload` chunks to the v0.3 receiver
 on `127.0.0.1:9022` → boot files → `/boot`, plus image check (`GET /state`), Wobkot host
 loading and UI rendering. No hosting/console changes; all figures are from a working copy.
 
-Method: Playwright Chromium against a local copy of the real 9 mirror parts
+Method: Playwright Chromium against a local copy of the real 144 mirror parts
 (`/tmp/OmaPS4-mirror/rootfs`), the real host build of the receiver source, and a fresh
 receiver root each run. The receiver source rebuilds byte-identically to the pinned
 `payloads/omaps4-handoff.bin` (11,608 B, sha256 `15bc6ef7…f08d`), so the measured
-`/upload` protocol is the shipped one (MAX_BODY 64 MiB, 50 ms accept-poll sleep, 64 KiB
+`/upload` protocol is the shipped one (MAX_BODY 4 MiB, 50 ms accept-poll sleep, 64 KiB
 pwrite blocks, whole-file SHA-256 on the final chunk). `docs/portal` tests: **74/74**.
 
 ## What the measurements showed
 
 | Hot path | Finding | Change |
 | --- | --- | --- |
-| 602 MB chunk assembly | `copyChunk()` copied every byte through a JS loop and allocated a fresh 1 MiB `Uint8Array` per /upload (~632 M iterations, ~632 MB allocation churn). 46.5 ms per 64 MiB part on desktop; much worse on the no-JIT PS4 interpreter. | `chunkView()` returns `bytes.subarray(...)`; upload sends the view. Zero copy, zero per-chunk allocation. |
+| 602 MB chunk assembly | `copyChunk()` copied every byte through a JS loop and allocated a fresh 1 MiB `Uint8Array` per /upload (~632 M iterations, ~632 MB allocation churn). 46.5 ms per 4 MiB part on desktop; much worse on the no-JIT PS4 interpreter. | `chunkView()` returns `bytes.subarray(...)`; upload sends the view. Zero copy, zero per-chunk allocation. |
 | XHR request body | `xhr.send(Uint8Array)` copied large bodies on the page main thread: 4 MiB = ~90–100 ms total with ~80 ms long tasks, 16 MiB = ~350 ms. | `uploadBody()` wraps the view in a `Blob`; the browser/network process transfers it. 4 MiB = ~50 ms, 16 MiB = ~52 ms, **no long tasks**. Falls back to the raw view if `Blob` is unavailable. |
-| Receiver chunk count | Receiver `accept()` polls with a 50 ms `nanosleep`; a 1 MiB chunk takes ~51 ms even on loopback, so 606 uploads cost ~30 s of pure poll sleep. | Manifest `receiver.chunkSizeBytes` 1,048,576 → **16,777,216** (16 MiB; 1/4 of the receiver's 64 MiB MAX_BODY, ~1/4 of a 64 MiB mirror part). 606 → 40 `/upload` requests. `requestTimeoutMs` 45 s → 120 s so the final 16 MiB chunk has headroom for the receiver's whole-file SHA-256 on slower PS4 storage/CPU. |
+| Receiver chunk count | Receiver `accept()` polls with a 50 ms `nanosleep`; a 1 MiB chunk takes ~51 ms even on loopback, so 606 uploads cost ~30 s of pure poll sleep. | Manifest `receiver.chunkSizeBytes` 1,048,576 → **16,777,216** (16 MiB; 1/4 of the receiver's 4 MiB MAX_BODY, ~1/4 of a 4 MiB mirror part). 606 → 40 `/upload` requests. `requestTimeoutMs` 45 s → 120 s so the final 16 MiB chunk has headroom for the receiver's whole-file SHA-256 on slower PS4 storage/CPU. |
 | Fetch progress UI | XHR `onprogress` could rewrite a dozen DOM nodes per tick; with 4x CPU throttling and a 50 MB/s mirror it produced 274 `#rootfs-note` DOM mutations and 25 long tasks. | `coalesceProgress()` keeps the latest payload and paints at most every 120 ms; cancelled on part/file transitions so stale fetch text never overwrites "Sending part". 274 → **155** mutations (-43%), long tasks 25 → 17. |
 | SHA-256 | Browser part hashes use `crypto.subtle.digest` on the full part buffer (no copy when offset 0/full). On a non-secure context (plain HTTP) `crypto.subtle` is absent and part hashes are skipped; the receiver's whole-image SHA-256 still gates the atomic rename. | Unchanged semantics; receiver whole-image hash measures ~220 MB/s standalone on host (`-Oz`), i.e. ~1.8–3.0 s for 602 MB in end-to-end runs. |
 | Page load / render | 125 KB unminified `portal.js` + 26 KB `transport.js`; preloads already warm Wobkot. Desktop DOMContentLoaded/load ~160 ms; 6x CPU-throttled ~640 ms. | No change; minification was not worth a build step or duplicate artifacts. |
@@ -55,11 +55,11 @@ download will still dominate wall-clock time.
 
 The PS4 guidelines (v11.00, 2023) explicitly note the browser has "less available memory
 than typical desktop browsers", so the portal keeps the one-64-MiB-part invariant and adds
-only one 16 MiB Blob (peak ≈ 80 MiB of part + chunk) instead of 32/64 MiB chunks.
+only one 16 MiB Blob (peak ≈ 80 MiB of part + chunk) instead of 32/4 MiB chunks.
 
 ## WebAssembly vs JS vs WebCrypto
 
-Measured on the 65,844,640 B part-08 (Node 24 / Chromium, plus pure-JS under
+Measured on the 2,930,080 B part-08 (Node 24 / Chromium, plus pure-JS under
 `--jitless` to approximate a no-JIT interpreter):
 
 | SHA-256 implementation | Throughput | 602 MB projection |

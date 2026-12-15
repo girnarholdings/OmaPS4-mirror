@@ -117,7 +117,7 @@
     "sha256": "8c674fd7902490fa5e0a88dd012605ba19091590f62fc0eebd24905ee2033e43",
     "multipart": true,
     "partCount": 3,
-    "note": "Small multi-part demo fixture (3 parts: 4 KiB + 4 KiB + 1 KiB). Same chunked protocol as the 12 x 64 MiB mirror."
+    "note": "Small multi-part demo fixture (3 parts: 4 KiB + 4 KiB + 1 KiB). Same chunked protocol as the 144 x 4 MiB mirror."
   },
   "fallback": {
     "enabled": true,

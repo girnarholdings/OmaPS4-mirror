@@ -112,13 +112,13 @@ def static_checks():
     check("manifest: no dual-boot profiles", "profiles" not in prod and "defaultProfile" not in prod and "profiles" not in demo)
     check("manifest: file order rootfs -> kernel -> initramfs -> bootargs", [f["id"] for f in prod["files"]] == ["rootfs", "kernel", "initramfs", "bootargs"], [f["id"] for f in prod["files"]])
     rfs = prod["files"][0]
-    check("manifest: rootfs 9 parts, mirror URLs, whole sha/size, v3-2026-12-15.1", rfs["multipart"] and len(rfs["parts"]) == 9 and rfs["sha256"] == ROOTFS_SHA and rfs["size"] == ROOTFS_SIZE and all(p["url"] == RAW_MIRROR + p["name"] for p in rfs["parts"]) and rfs.get("version") == "v3-2026-12-15.1" and rfs.get("releaseTag") == "rootfs-2026-12-15.1", f"parts={len(rfs['parts'])} size={rfs['size']} ver={rfs.get('version')}")
-    check("manifest: rootfs part sizes 8 x 64 MiB + 65,844,640 B, offsets contiguous", [p["size"] for p in rfs["parts"][:8]] == [67108864] * 8 and rfs["parts"][8]["size"] == 65844640 and [p["offset"] for p in rfs["parts"]] == [i * 67108864 for i in range(9)] and rfs["partSizeBytes"] == 67108864 and rfs["partCount"] == 9)
+    check("manifest: rootfs 144 parts, mirror URLs, whole sha/size, v3-2026-12-15.1", rfs["multipart"] and len(rfs["parts"]) == 144 and rfs["sha256"] == ROOTFS_SHA and rfs["size"] == ROOTFS_SIZE and all(p["url"] == RAW_MIRROR + p["name"] for p in rfs["parts"]) and rfs.get("version") == "v3-2026-12-15.1" and rfs.get("releaseTag") == "rootfs-2026-12-15.1", f"parts={len(rfs['parts'])} size={rfs['size']} ver={rfs.get('version')}")
+    check("manifest: rootfs part sizes 143 x 4 MiB + 2,930,080 B, offsets contiguous", [p["size"] for p in rfs["parts"][:143]] == [4194304] * 143 and rfs["parts"][143]["size"] == 2930080 and [p["offset"] for p in rfs["parts"]] == [i * 4194304 for i in range(144)] and rfs["partSizeBytes"] == 4194304 and rfs["partCount"] == 144)
     check("manifest: rootfs part hashes match docs/rootfs-parts.json + docs/rootfs-mirror-MANIFEST.json", [p["sha256"] for p in rfs["parts"]] == [p["sha256"] for p in parts_doc["parts"]] and [p["sha256"] for p in rfs["parts"]] == [p["sha256"] for p in json.loads((PORTAL / "docs/rootfs-mirror-MANIFEST.json").read_text())["parts"]])
     mirror_manifest = Path("/tmp/OmaPS4-mirror/rootfs/MANIFEST.json")
     if mirror_manifest.exists():
         mm = json.loads(mirror_manifest.read_text())
-        check("local mirror MANIFEST.json matches manifest pins (9 parts, new sha/size)", len(mm["parts"]) == 9 and mm["size"] == ROOTFS_SIZE and mm["sha256"] == ROOTFS_SHA and [p["sha256"] for p in mm["parts"]] == [p["sha256"] for p in rfs["parts"]])
+        check("local mirror MANIFEST.json matches manifest pins (144 parts, new sha/size)", len(mm["parts"]) == 144 and mm["size"] == ROOTFS_SIZE and mm["sha256"] == ROOTFS_SHA and [p["sha256"] for p in mm["parts"]] == [p["sha256"] for p in rfs["parts"]])
     check("manifest: image-check config uses /user/home/omarchy-ps4.img via /state", prod["imageCheck"]["path"] == IMAGE_PATH and prod["receiver"]["statePath"] == "/state" and prod.get("receiver", {}).get("statePath") == "/state", prod.get("imageCheck"))
     ok_kg = True
     for fid, (fname, size, sha, target) in KNOWN_GOOD.items():
@@ -448,10 +448,10 @@ def main():
             payload_detail = page.locator("[data-check=payload] .check-detail").inner_text()
             check("production preflight: v0.3 receiver + AIO loader packaged", "Linux loader packaged" in payload_detail, payload_detail)
             files_detail = page.locator("[data-check=files] .check-detail").inner_text()
-            check("production home: files check names known-good boot set + conditional rootfs (9 parts)", "known-good boot files" in files_detail and "rootfs only if the image is missing" in files_detail and "9 parts" in files_detail, files_detail)
+            check("production home: files check names known-good boot set + conditional rootfs (144 parts)", "known-good boot files" in files_detail and "rootfs only if the image is missing" in files_detail and "144 parts" in files_detail, files_detail)
             mirror_href = page.locator("#mirror-btn").get_attribute("href") or ""
             mirror_text = page.locator("#mirror-btn").inner_text() + " " + page.locator("#mirror-note").inner_text()
-            check("production home: file.io single-file mirror button (Boot still uses the 9 raw parts)", mirror_href.startswith("https://limewire.com/d/") and "#" in mirror_href and "file.io" in mirror_text and "expires" in mirror_text, f"href={mirror_href} text={mirror_text!r}")
+            check("production home: file.io single-file mirror button (Boot still uses the 144 raw parts)", mirror_href.startswith("https://limewire.com/d/") and "#" in mirror_href and "file.io" in mirror_text and "expires" in mirror_text, f"href={mirror_href} text={mirror_text!r}")
             showcase = page.locator("#speed-title").inner_text() + " " + page.locator(".feature-cast").inner_text() + " " + page.locator(".feature-remote").inner_text()
             shots_ok = page.evaluate("() => Array.from(document.querySelectorAll('.hero-stage img, .feature-shot img')).every(i => i.complete && i.naturalWidth > 0)")
             check("production home: compact speed/remote/casting showcase + screenshots loaded", "Fast where it counts" in showcase and "Cast from iPhone or Mac" in showcase and "Your phone is the remote" in showcase and shots_ok, f"shots_ok={shots_ok}")

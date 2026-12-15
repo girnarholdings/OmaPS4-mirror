@@ -146,7 +146,7 @@
   function setText(el, text) { if (el) el.textContent = text; }
 
   // Coalesce high-frequency progress callbacks: an XHR onprogress can fire
-  // many times per second while a 64 MiB mirror part downloads, and each tick
+  // many times per second while a 4 MiB mirror part downloads, and each tick
   // rewrites a dozen DOM nodes. On the no-JIT PS4 browser that is wasted
   // main-thread work; keep only the latest payload and paint at most once per
   // `ms`. Callers cancel() on phase transitions so stale fetch text can never
@@ -1646,7 +1646,7 @@
     return off;
   }
 
-  // Fallback A (rootfs-aware): stream the 9 x 64 MiB rootfs parts and the boot
+  // Fallback A (rootfs-aware): stream the 144 x 4 MiB rootfs parts and the boot
   // files directly with Wobkot fn.open/write/close when 127.0.0.1:9022 is
   // unreachable (e.g. HTTPS -> HTTP loopback blocked). Only one part is held in
   // memory at a time; the full 575 MB image is never buffered.
@@ -1672,7 +1672,7 @@
     applyImageDecision({ source: 'direct-probe', image: probed, rootfsNeeded: !(probed.known && probed.valid === true) });
     var directRfs = bootRootfsFile();
     setProgress(60, 'Direct write', 'Localhost HTTP is unavailable; writing the needed files directly with Wobkot syscalls.');
-    setBootTitle(directRfs ? 'Writing root filesystem directly' : 'Writing boot files directly', directRfs ? 'The loader receiver is not reachable over localhost, so the portal is streaming the rootfs image and boot files with Wobkot kernel syscalls — one 64 MiB part in memory at a time.' : 'Existing OmaPS4 image found — skipping the 575 MB rootfs. Writing only the known-good boot files with Wobkot kernel syscalls.');
+    setBootTitle(directRfs ? 'Writing root filesystem directly' : 'Writing boot files directly', directRfs ? 'The loader receiver is not reachable over localhost, so the portal is streaming the rootfs image and boot files with Wobkot kernel syscalls — one 4 MiB part in memory at a time.' : 'Existing OmaPS4 image found — skipping the 575 MB rootfs. Writing only the known-good boot files with Wobkot kernel syscalls.');
     appendEngine('[*] OmaPS4 portal: starting direct-write fallback (no localhost HTTP); image ' + (probed.known && probed.valid ? 'found — rootfs skipped' : 'missing/invalid — rootfs first') + '.\n');
     renderDeliveryList();
     show(dom.bootDelivery, true);
