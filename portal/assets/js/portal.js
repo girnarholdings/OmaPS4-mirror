@@ -145,6 +145,38 @@
 
   function setText(el, text) { if (el) el.textContent = text; }
 
+  // Coalesce high-frequency progress callbacks: an XHR onprogress can fire
+  // many times per second while a 64 MiB mirror part downloads, and each tick
+  // rewrites a dozen DOM nodes. On the no-JIT PS4 browser that is wasted
+  // main-thread work; keep only the latest payload and paint at most once per
+  // `ms`. Callers cancel() on phase transitions so stale fetch text can never
+  // overwrite a newer "Sending part" state.
+  function coalesceProgress(fn, ms) {
+    var timer = null;
+    var last = 0;
+    var pending = null;
+    function flush() {
+      timer = null;
+      if (!pending) return;
+      var args = pending;
+      pending = null;
+      last = Date.now();
+      fn(args[0], args[1]);
+    }
+    function wrapped(a, b) {
+      pending = [a, b];
+      if (timer) return;
+      var wait = ms - (Date.now() - last);
+      if (wait <= 0) flush();
+      else timer = setTimeout(flush, wait);
+    }
+    wrapped.cancel = function () {
+      if (timer) { clearTimeout(timer); timer = null; }
+      pending = null;
+    };
+    return wrapped;
+  }
+
   function show(el, visible) {
     if (!el) return;
     if (visible) el.hidden = false;
@@ -2089,9 +2121,38 @@
     setText(dom.deliveryBytes, '0 B / ' + fmtBytes(totalBytes));
 
     var rootfsFile = bootRootfsFile();
+    var fetchProgress = coalesceProgress(function (file, p) {
+      if (!state.boot || state.boot !== b || token.cancelled) return;
+      var ref = b.deliveryRows[file.id];
+      var total = p.total || (p.part && p.part.size) || file.size || 0;
+      var pct = total > 0 ? Math.min(100, Math.round((p.loaded / total) * 100)) : 0;
+      if (p.partIndex !== undefined) {
+        var n = p.partIndex + 1;
+        var count = p.partCount;
+        if (ref) {
+          ref.bytes.textContent = 'Part ' + n + '/' + count + ' · ' + fmtBytes(p.loaded) + ' / ' + fmtBytes(total);
+          ref.status.textContent = 'Fetching part ' + n + '/' + count + ' · ' + pct + '%';
+        }
+        setFileStatus(file.id, 'Part ' + n + '/' + count + ' fetch ' + pct + '%', 'active');
+        if (isRootfsFile(file)) {
+          updateRootfsPanel({ badge: 'Fetching part ' + n + '/' + count, note: 'Part ' + n + ' of ' + count + ' — ' + pct + '% downloaded from the mirror (' + fmtBytes(p.loaded) + ' / ' + fmtBytes(total) + ').' });
+          setStepDetail('installer', 'Root filesystem image — fetching part ' + n + '/' + count + ' (' + pct + '%)');
+        }
+        return;
+      }
+      if (ref) {
+        ref.bytes.textContent = fmtBytes(p.loaded) + ' / ' + fmtBytes(total);
+        ref.pct.textContent = pct + '%';
+        ref.fill.style.transform = 'scaleX(' + (pct / 100) + ')';
+        ref.status.textContent = 'Fetching ' + pct + '%';
+      }
+      setFileStatus(file.id, 'Fetching ' + pct + '%', 'active');
+      setStepDetail('installer', 'Fetching ' + file.filename + ' — ' + pct + '%');
+    }, 120);
     var hooks = {
       onFileStart: function (file, meta) {
         if (!state.boot || state.boot !== b || token.cancelled) return;
+        fetchProgress.cancel();
         var multipart = !!(meta && meta.multipart) || isRootfsFile(file);
         var nPart = file.parts ? file.parts.length : 1;
         setFileStatus(file.id, multipart ? 'Fetching part 1/' + nPart : 'Fetching', 'active');
@@ -2110,6 +2171,7 @@
       },
       onPartStart: function (file, part, partIndex, partCount) {
         if (!state.boot || state.boot !== b || token.cancelled) return;
+        fetchProgress.cancel();
         if (!isRootfsFile(file)) return;
         var n = partIndex + 1;
         updateRootfsPanel({ badge: 'Fetching part ' + n + '/' + partCount, note: 'Fetching part ' + n + ' of ' + partCount + ' (' + fmtBytes(part.size) + ') from the mirror…' });
@@ -2118,36 +2180,10 @@
         if (ref) { ref.status.textContent = 'Fetching part ' + n + '/' + partCount; ref.status.className = 'delivery-status is-active'; }
         setStepDetail('installer', 'Root filesystem image — fetching part ' + n + '/' + partCount);
       },
-      onFetchProgress: function (file, p) {
-        if (!state.boot || state.boot !== b || token.cancelled) return;
-        var ref = b.deliveryRows[file.id];
-        var total = p.total || (p.part && p.part.size) || file.size || 0;
-        var pct = total > 0 ? Math.min(100, Math.round((p.loaded / total) * 100)) : 0;
-        if (p.partIndex !== undefined) {
-          var n = p.partIndex + 1;
-          var count = p.partCount;
-          if (ref) {
-            ref.bytes.textContent = 'Part ' + n + '/' + count + ' · ' + fmtBytes(p.loaded) + ' / ' + fmtBytes(total);
-            ref.status.textContent = 'Fetching part ' + n + '/' + count + ' · ' + pct + '%';
-          }
-          setFileStatus(file.id, 'Part ' + n + '/' + count + ' fetch ' + pct + '%', 'active');
-          if (isRootfsFile(file)) {
-            updateRootfsPanel({ badge: 'Fetching part ' + n + '/' + count, note: 'Part ' + n + ' of ' + count + ' — ' + pct + '% downloaded from the mirror (' + fmtBytes(p.loaded) + ' / ' + fmtBytes(total) + ').' });
-            setStepDetail('installer', 'Root filesystem image — fetching part ' + n + '/' + count + ' (' + pct + '%)');
-          }
-          return;
-        }
-        if (ref) {
-          ref.bytes.textContent = fmtBytes(p.loaded) + ' / ' + fmtBytes(total);
-          ref.pct.textContent = pct + '%';
-          ref.fill.style.transform = 'scaleX(' + (pct / 100) + ')';
-          ref.status.textContent = 'Fetching ' + pct + '%';
-        }
-        setFileStatus(file.id, 'Fetching ' + pct + '%', 'active');
-        setStepDetail('installer', 'Fetching ' + file.filename + ' — ' + pct + '%');
-      },
+      onFetchProgress: fetchProgress,
       onPartFetched: function (file, part, partIndex, partCount, meta) {
         if (!state.boot || state.boot !== b || token.cancelled) return;
+        fetchProgress.cancel();
         if (!isRootfsFile(file)) return;
         var n = partIndex + 1;
         var hashNote = meta && meta.hashVerified === true ? 'part SHA-256 verified' : 'part SHA-256 unavailable in this browser; receiver verifies whole image';
@@ -2159,6 +2195,7 @@
       },
       onFileFetched: function (file) {
         if (!state.boot || state.boot !== b || token.cancelled) return;
+        fetchProgress.cancel();
         var ref = b.deliveryRows[file.id];
         if (ref) {
           ref.status.textContent = 'Sending';
@@ -2204,6 +2241,7 @@
       },
       onFileDone: function (file, result) {
         if (!state.boot || state.boot !== b || token.cancelled) return;
+        fetchProgress.cancel();
         var ref = b.deliveryRows[file.id];
         var isRootfs = isRootfsFile(file);
         if (ref) {

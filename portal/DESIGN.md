@@ -147,3 +147,36 @@ Supersedes the v3/v3.1 rootfs numbers (old 793,080,268 B / 12 parts / `1d8d7ed2�
 - **Mirror publish:** LIVE + verified. Remote main `6c14cf2`, tag `rootfs-2026-12-15`; public raw.githubusercontent.com now serves new MANIFEST (v3-2026-12-15, 602,258,820 B, 9 parts, part-08 65,387,908 B). `tools/check_mirror.py` HEAD OK and `--verify` OK for all 9 raw parts (SHA-256 match); local `/tmp/OmaPS4-mirror/rootfs/` also verified.
 - **Tests:** `tests/test_portal.py` **74/74** (9-part manifest/offset/size/hash/version pins, docs + local mirror MANIFEST match, freshness gate + boot task-12 pins all still pass).
 
+
+## v3.3 update — low-level web path optimization (task-16, 2026-12-15)
+
+Full audit, measurements and rejected options: `docs/WEB-PERF.md`.
+
+- **Upload chunks: 1 MiB → 16 MiB** (`config/manifest.json → receiver.chunkSizeBytes = 16777216`).
+  The receiver's accept loop polls with a 50 ms `nanosleep`, so every `/upload` has a ~51 ms
+  floor; 606 requests (602 MB rootfs + boot files at 1 MiB) cost ~30 s of poll sleep alone.
+  16 MiB chunks cut this to 40 requests while staying well inside the receiver's 64 MiB
+  `MAX_BODY` and the one-64-MiB mirror-part memory invariant (peak ≈ 64 MiB part + 16 MiB
+  Blob). Source rebuilds byte-identically to the pinned `omaps4-handoff.bin` (`15bc6ef7…`).
+- **Zero-copy chunks + Blob XHR bodies** (`assets/js/transport.js`): `chunkView()` returns
+  `bytes.subarray()` (no byte loop, no per-chunk allocation); `uploadBody()` wraps the view
+  in a `Blob` so the browser/network process transfers it instead of the page main thread
+  copying 16 MiB (`Uint8Array` XHR bodies produced ~80 ms long tasks at 4 MiB; Blob bodies
+  produce none and run at the receiver's ~50 ms/request floor). Falls back to the raw view
+  if `Blob` is unavailable.
+- **Coalesced fetch progress** (`assets/js/portal.js`): `coalesceProgress()` keeps only the
+  latest progress payload and repaints at most every 120 ms, cancelled on part/file
+  transitions. Under a 50 MB/s mirror + 4x CPU throttle: `#rootfs-note` DOM mutations
+  274 → 155 (-43%), long tasks 25 → 17.
+- **Receiver final-chunk timeout**: `requestTimeoutMs` 45 s → 120 s to give the whole-file
+  SHA-256 (the final chunk triggers it) headroom on PS4 CPU/disk.
+- **Measured before/after (host, local mirror, real receiver source, 3 runs each)**:
+  click → preview complete **35.03 s → 6.36 s** (~5.5x, −82%), `/upload` requests
+  **606 → 40**, part/whole SHA-256 disk match, tests **74/74**.
+- **No WebAssembly shipped**: Sony PS4 Web Content Guidelines v11.00 list Web Assembly as
+  unavailable (PS4 browser is Safari 15.4-era WebKit with JIT disabled); on desktop a
+  clang-built WASM SHA-256 (322 MB/s) loses to WebCrypto (~1.4–2.3 GB/s) and only ties JIT
+  JS (296 MB/s); no-JIT JS is 2.2 MB/s (~274 s for 602 MB). The existing WebCrypto fast
+  path is kept; on non-secure contexts the receiver's whole-image SHA-256 remains the check.
+- **Not changed**: receiver payload, boot files, manifest SHA/size pins, Wobkot vendored
+  modules, boot flow, UI. Test only gains `OMAPS4_PORTAL_DIR` override (default unchanged).

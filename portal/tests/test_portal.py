@@ -14,7 +14,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-PORTAL = Path("/tmp/omaps4-v3/repo/docs/portal")
+PORTAL = Path(os.environ.get("OMAPS4_PORTAL_DIR", "/tmp/omaps4-v3/repo/docs/portal"))
 
 
 def _free_port():

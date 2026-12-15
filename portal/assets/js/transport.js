@@ -343,10 +343,24 @@
     });
   }
 
-  function copyChunk(bytes, offset, length) {
-    var out = new Uint8Array(length);
-    for (var i = 0; i < length; i++) out[i] = bytes[offset + i];
-    return out;
+  // Return a zero-copy view over the fetched part. Older code copied each
+  // chunk byte-by-byte (602 MB of JS loop + 1 MB allocations on a full rootfs),
+  // which stalled the PS4 main thread and churned GC. XHR.send() accepts a
+  // Uint8Array view and transmits exactly its byte range.
+  function chunkView(bytes, offset, length) {
+    return bytes.subarray(offset, offset + length);
+  }
+
+  // XHR.send(Uint8Array) makes Chromium copy the bytes on the page's main
+  // thread (measured ~20 ms/MB, 80 ms long tasks at 4 MB, on the PS4-class
+  // path); sending a Blob instead hands the transfer to the browser/network
+  // process, costing ~1 ms to build and no long tasks. Fall back to the raw
+  // view when Blob is unavailable.
+  function uploadBody(chunk) {
+    try {
+      if (typeof Blob === 'function') return new Blob([chunk]);
+    } catch (e) {}
+    return chunk;
   }
 
   function uploadChunk(receiver, file, chunkBuffer, offset, total, sha256) {
@@ -455,9 +469,9 @@
         if (isCancelled(token)) return Promise.reject(cancelError());
         if (inner >= bytes.length) return Promise.resolve();
         var len = Math.min(chunkSize, bytes.length - inner);
-        var chunk = copyChunk(bytes, inner, len);
+        var chunk = chunkView(bytes, inner, len);
         var globalOffset = baseOffset + inner;
-        return uploadChunkWithRetry(receiver, file, chunk.buffer, globalOffset, total, file.sha256 || null).then(function () {
+        return uploadChunkWithRetry(receiver, file, uploadBody(chunk), globalOffset, total, file.sha256 || null).then(function () {
           inner += len;
           state.uploadedHere += len;
           summary.uploadedBytes += len;

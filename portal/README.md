@@ -137,8 +137,13 @@ release manifest). `tools/check_mirror.py` checks HEAD, `--verify` downloads+has
 checks local chunks. Local mirror + public raw mirror verified: HEAD OK and `--verify` OK for all
 9 parts (release main `6c14cf2`, tag `rootfs-2026-12-15`).
 
-- Only **one 64 MiB part** is in memory at a time; the full 602 MB is never buffered.
-- Each part's size + SHA-256 are verified in the browser; the whole-image SHA-256 is sent on
+- Only **one 64 MiB part** is in memory at a time; the full 602 MB is never buffered. Each
+  part is uploaded in **16 MiB** chunks (was 1 MiB): zero-copy `subarray` views, sent as a
+  `Blob` body so Chromium/WebKit does not copy 16 MiB on the page main thread, with fetch
+  progress coalesced to 120 ms. See `docs/WEB-PERF.md` for the measured 35.0 s → 6.4 s
+  (606 → 40 requests) host benchmark.
+- Each part's size + SHA-256 are verified in the browser when `crypto.subtle` is available
+  (HTTPS/modern WebKit; PS4 over plain HTTP skips it); the whole-image SHA-256 is sent on
   every `/upload` chunk and enforced by the receiver before atomic rename.
 - Direct-write fallback (when localhost HTTP is blocked): checks the image via Wobkot
   `fn.open/fn.read` ext4 magic, then streams rootfs parts one at a time (never full image) or
@@ -158,6 +163,16 @@ Wobkot stays MIT and is the only exploit stage. Host-side optimizations:
   `#console` re-read per mutation), with line buffering and throttled engine-meta rebuilds.
 - **Single auto flow**: no profile/menu decisions; one click, automatic image check and boot.
 - **Fast skip**: image check via `/state` avoids the 602 MB transfer on normal boots.
+- **Low-level web path (task-16, 2026-12-15)**: rootfs/boot files upload in 16 MiB chunks
+  (receiver `MAX_BODY` 64 MiB) instead of 1 MiB; chunk views are zero-copy and sent as
+  `Blob` bodies (no main-thread XHR copy); fetch-progress DOM writes are coalesced to
+  120 ms; `requestTimeoutMs` is 120 s for the final-chunk whole-image SHA-256. Host
+  benchmark (local mirror, real receiver source): **35.03 s → 6.36 s** for the full
+  602 MB rootfs + boot files, **606 → 40** `/upload` requests, disk SHA-256 match.
+  WebAssembly is deliberately **not** shipped: Sony's PS4 Web Content Guidelines (v11.00)
+  list Web Assembly as unavailable, and a WASM SHA-256 (322 MB/s) loses to the existing
+  WebCrypto path (~1.4–2.3 GB/s) and only ties JIT JavaScript (~296 MB/s); pure JS without
+  JIT measured 2.2 MB/s. Details: `docs/WEB-PERF.md`.
 - `sessionStorage.payload_path` stays the receiver; the second-stage loader is passed to
   global `load_bin()` after `jailbreakSuccess()`, preserving the Wobkot handoff contract.
 
@@ -242,7 +257,7 @@ Dry-run order on console:
 | --- | --- |
 | `config/manifest.json → handoff` | `payloads/omaps4-handoff.bin`, 11,608 B, `15bc6ef7…` (receiver v0.3, MIT, /state + rootfs verified marker). |
 | `config/manifest.json → loader` | `payloads/linux-2048mb-14.02.bin`, 538,048 B, `f34b8269…` (third-party AIO raw loader). |
-| `config/manifest.json → receiver` | `http://127.0.0.1:9022`, `statePath: "/state"`, `stateTimeoutMs: 4000`, 1 MiB chunks. |
+| `config/manifest.json → receiver` | `http://127.0.0.1:9022`, `statePath: "/state"`, `stateTimeoutMs: 4000`, 16 MiB chunks (`chunkSizeBytes: 16777216`), `requestTimeoutMs: 120000`. |
 | `config/manifest.json → imageCheck` | `path: /user/home/omarchy-ps4.img`, `policy: auto`, min/expected sizes. |
 | `config/manifest.json → rootfs` / `files[0]` | v3-2026-12-15 rootfs: 602,258,820 B, `cf592766…`, 9 parts, version/build/source/release metadata; `docs/rootfs-parts.json` + `docs/rootfs-mirror-MANIFEST.json`. |
 | `assets/js/transport.js` | `getState`/`normalizeStateResult`, multipart rootfs, chunk upload, `/boot`. |
