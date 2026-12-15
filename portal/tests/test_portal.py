@@ -33,15 +33,15 @@ BASE = f"http://127.0.0.1:{PORT}"
 RECV_Q = f"http://127.0.0.1:{RECV_PORT}"
 PS4_UA = "Mozilla/5.0 (PlayStation 4 14.02) AppleWebKit/605.1.15 (KHTML, like Gecko)"
 RAW_MIRROR = "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/"
-ROOTFS_SHA = "cf5927662512128a643efaa0e2e537b5051d71cd7d0b609dcd5ebe14a6c678a0"
-ROOTFS_SIZE = 602258820
+ROOTFS_SHA = "f41afaace13cdab8a21c9e4263e34b22141f73bcc9df6dbd34a2bf7f75ec1a5e"
+ROOTFS_SIZE = 602715552
 ROOTFS_TARGET = "/user/home/omarchy-ps4-rootfs.tar.xz"
 IMAGE_PATH = "/user/home/omarchy-ps4.img"
 DEMO_ROOTFS_SHA = "8c674fd7902490fa5e0a88dd012605ba19091590f62fc0eebd24905ee2033e43"
 DEMO_ROOTFS_SIZE = 9192
 KNOWN_GOOD = {
     "kernel": ("bzImage", 17445888, "c820e78ecf171c4a4c8740f2c5c0540b4b8024e183ffa3655560ecda922ee2e8", "/data/linux/boot/bzImage"),
-    "initramfs": ("initramfs.cpio.gz", 12836857, "c44fbbec3b8f85e5827af364a08f1ac8f62888dc24fa16308a0c9f32e9db9b50", "/data/linux/boot/initramfs.cpio.gz"),
+    "initramfs": ("initramfs.cpio.gz", 12836900, "7b9c56e158d2c2b57cd402984b8bdfd0bf29f7d2e9be8a380baae96d4e1c2c6c", "/data/linux/boot/initramfs.cpio.gz"),
     "bootargs": ("bootargs.txt", 254, "08ef65c7751195ea0e410562ef5257ac563d51443bf720ea36c60021309e7b8a", "/data/linux/boot/bootargs.txt"),
 }
 SHOTS = PORTAL / "tests" / "screenshots"
@@ -112,8 +112,8 @@ def static_checks():
     check("manifest: no dual-boot profiles", "profiles" not in prod and "defaultProfile" not in prod and "profiles" not in demo)
     check("manifest: file order rootfs -> kernel -> initramfs -> bootargs", [f["id"] for f in prod["files"]] == ["rootfs", "kernel", "initramfs", "bootargs"], [f["id"] for f in prod["files"]])
     rfs = prod["files"][0]
-    check("manifest: rootfs 9 parts, mirror URLs, whole sha/size, v3-2026-12-15", rfs["multipart"] and len(rfs["parts"]) == 9 and rfs["sha256"] == ROOTFS_SHA and rfs["size"] == ROOTFS_SIZE and all(p["url"] == RAW_MIRROR + p["name"] for p in rfs["parts"]) and rfs.get("version") == "v3-2026-12-15" and rfs.get("releaseTag") == "rootfs-2026-12-15", f"parts={len(rfs['parts'])} size={rfs['size']} ver={rfs.get('version')}")
-    check("manifest: rootfs part sizes 8 x 64 MiB + 65,387,908 B, offsets contiguous", [p["size"] for p in rfs["parts"][:8]] == [67108864] * 8 and rfs["parts"][8]["size"] == 65387908 and [p["offset"] for p in rfs["parts"]] == [i * 67108864 for i in range(9)] and rfs["partSizeBytes"] == 67108864 and rfs["partCount"] == 9)
+    check("manifest: rootfs 9 parts, mirror URLs, whole sha/size, v3-2026-12-15.1", rfs["multipart"] and len(rfs["parts"]) == 9 and rfs["sha256"] == ROOTFS_SHA and rfs["size"] == ROOTFS_SIZE and all(p["url"] == RAW_MIRROR + p["name"] for p in rfs["parts"]) and rfs.get("version") == "v3-2026-12-15.1" and rfs.get("releaseTag") == "rootfs-2026-12-15.1", f"parts={len(rfs['parts'])} size={rfs['size']} ver={rfs.get('version')}")
+    check("manifest: rootfs part sizes 8 x 64 MiB + 65,844,640 B, offsets contiguous", [p["size"] for p in rfs["parts"][:8]] == [67108864] * 8 and rfs["parts"][8]["size"] == 65844640 and [p["offset"] for p in rfs["parts"]] == [i * 67108864 for i in range(9)] and rfs["partSizeBytes"] == 67108864 and rfs["partCount"] == 9)
     check("manifest: rootfs part hashes match docs/rootfs-parts.json + docs/rootfs-mirror-MANIFEST.json", [p["sha256"] for p in rfs["parts"]] == [p["sha256"] for p in parts_doc["parts"]] and [p["sha256"] for p in rfs["parts"]] == [p["sha256"] for p in json.loads((PORTAL / "docs/rootfs-mirror-MANIFEST.json").read_text())["parts"]])
     mirror_manifest = Path("/tmp/OmaPS4-mirror/rootfs/MANIFEST.json")
     if mirror_manifest.exists():
@@ -128,7 +128,7 @@ def static_checks():
         fp = PORTAL / "files" / fname
         if not fp.exists() or hashlib.sha256(fp.read_bytes()).hexdigest() != sha or fp.stat().st_size != size:
             ok_kg = False
-    check("manifest + files/: boot task-12 set (kernel c820e78e, initramfs c44fbbec, bootargs 08ef65c7)", ok_kg)
+    check("manifest + files/: boot task-12 set (kernel c820e78e, initramfs 7b9c56e1, bootargs 08ef65c7)", ok_kg)
     staged = sorted(p.name for p in (PORTAL / "files").iterdir() if p.is_file())
     check("files/: no failed Stage B/C boot files shipped", staged == sorted(["bzImage", "initramfs.cpio.gz", "bootargs.txt", "MANIFEST.sha256", "README.md"]) and not any(p.startswith("bzImage-") for p in staged), staged)
     h = prod["handoff"]
@@ -218,7 +218,7 @@ def main():
             state = recv_state()
             log = upload_delta(before, state)
             paths = [e["path"] for e in log]
-            check("image present: rootfs NOT uploaded (793 MB skipped)", ROOTFS_TARGET not in paths and len(log) == 6, paths)
+            check("image present: rootfs NOT uploaded (575 MB skipped)", ROOTFS_TARGET not in paths and len(log) == 6, paths)
             check("image present: boot files first (bzImage -> initramfs -> bootargs)", paths[0] == "/data/linux/boot/bzImage" and paths[-1] == "/data/linux/boot/bootargs.txt", paths)
             snap = state.get("boot_snapshot") or {}
             check("image present: /state queried before uploads and /boot after all files", state["state_calls"] >= before["state_calls"] + 1 and snap.get("upload_log_len") == len(state["upload_log"]) and snap.get("state_calls") == state["state_calls"] and not snap.get("rootfs_done"), snap)

@@ -8,9 +8,9 @@ Click **Boot OmaPS4** and the page does the rest:
 click -> auto Wobkot Afterglow (MIT, no HEN)
       -> receiver v0.3 on 127.0.0.1:9022, GET /state checks /user/home/omarchy-ps4.img
            valid installed image?  -> SKIP rootfs (normal boot)
-           missing / invalid?      -> download v3-2026-12-15 rootfs FIRST (9 mirror parts)
+           missing / invalid?      -> download v3-2026-12-15.1 rootfs FIRST (9 mirror parts)
            policy=rootfs-first     -> download rootfs unless verified sha/size matches manifest
-      -> boot task-12 files: kernel c820e78e (known-good), initramfs c44fbbec, bootargs 08ef65c7
+      -> boot task-12 files: kernel c820e78e (known-good), initramfs 7b9c56e1, bootargs 08ef65c7
       -> POST /boot -> receiver exits (~350 ms) -> Wobkot jailbreakSuccess()
       -> portal bridge calls global load_bin("payloads/linux-2048mb-14.02.bin") -> auto boot
 ```
@@ -54,7 +54,7 @@ Portal decision (`assets/js/portal.js → applyImageDecision / localRootfsCurren
 | Condition | What the portal does |
 | --- | --- |
 | `image.valid = true` (and policy `auto`) | **Skip rootfs** (saves 602 MB); send boot task-12 files; `/boot`. UI: **Image found**. |
-| `image.valid = false` (missing / unformatted / too_small / invalid) | **Rootfs first** (9 mirror parts, v3-2026-12-15; part hashes verified, whole hash enforced by receiver), then boot files, then `/boot`. UI: **Image missing** / **Image not valid**. |
+| `image.valid = false` (missing / unformatted / too_small / invalid) | **Rootfs first** (9 mirror parts, v3-2026-12-15.1; part hashes verified, whole hash enforced by receiver), then boot files, then `/boot`. UI: **Image missing** / **Image not valid**. |
 | `rootfsNeeded = false` and local rootfs current | Skip rootfs download. UI: **Rootfs already here**. |
 | `/state` missing/404/error (old receiver) | Safe fallback: rootfs first. UI: **State unavailable**. |
 | policy `rootfs-first` (manifest `imageCheck.policy` or `?policy=rootfs-first`) | Always rootfs first unless `state.rootfs.verified && state.rootfs.sha256 == manifest.rootfs.sha256 && state.rootfs.size == manifest.rootfs.size` (legacy size-only never satisfies deploy). UI: **Deploy latest** / **Rootfs stale**. |
@@ -72,28 +72,34 @@ the archive + sidecar with the new sha/size, so the next poll matches.
 **Root filesystem image failed** (part N/M), never calls `/boot`, and **Retry file handoff**
 re-sends rootfs first.
 
-### v3-2026-12-15 rootfs vs installed old image; deploy/upgrade path
+### v3-2026-12-15.1 rootfs vs installed old image; deploy/upgrade path
 
-The mirror/manifest rootfs is now the rebuilt **v3-2026-12-15 archive**: **602,258,820 B**, SHA-256
-`cf5927662512128a643efaa0e2e537b5051d71cd7d0b609dcd5ebe14a6c678a0`, **9 parts** (8 × 64 MiB + last
-65,387,908 B), version `v3-2026-12-15` / build `omaps4-v3-2026-12-15` (source
-`cb7a370+v3-wt-65c66777`; Rust shell + OmaPS4 branding/icons, Quickshell/Qt6 removed).
+The mirror/manifest rootfs is now the rebuilt **v3-2026-12-15.1 archive**: **602,715,552 B**, SHA-256
+`f41afaace13cdab8a21c9e4263e34b22141f73bcc9df6dbd34a2bf7f75ec1a5e`, **9 parts** (8 × 64 MiB + last
+65,844,640 B), version `v3-2026-12-15.1` / build `omaps4-v3-2026-12-15.1` (source
+`1ab36b7`; Rust shell + OmaPS4 branding/icons, Quickshell/Qt6 removed). **This is the asm-optimized
+build**: clean rebuild from main `1ab36b7` with `-C target-cpu=btver2` and the assembly-path patches —
+`girnar-shell` `fb6872f3…` (1,953,520 B), `girnar-input` `175e2eff…`, `girnar-status` `a203300b…`,
+`girnar-remote` `128f37ae…` (clean build; stale candidate `c1b73aba` is not shipped),
+`girnar-tube` `9a50cae8…`, `girnar-warm-cache` `b9c475f5…`, `girnar-airplay-recv` `101ce30e…`.
+The previous `rootfs-2026-12-15` release (`cf5927…`, pre-asm userspace) is retained for rollback.
 
-The console's installed `/user/home/omarchy-ps4.img` and its archive/sidecar are still the **old
-Nov-29 build** (Quickshell + Python input, no `rs/shell`). `/state` cannot inspect ext4 contents, so
-`image.valid` is not proof of freshness.
+An existing installed `/user/home/omarchy-ps4.img` and its archive/sidecar may predate this build.
+`/state` cannot inspect ext4 contents, so `image.valid` is not proof of freshness: use
+`?policy=rootfs-first` to force the upgrade to `v3-2026-12-15.1`.
 
-**Raw mirror publish status: LIVE and verified.** Remote main is `6c14cf2` with tag
-`rootfs-2026-12-15`; public `raw.githubusercontent.com` now serves the new `MANIFEST.json`
-(`v3-2026-12-15`, 602,258,820 B, 9 parts, part-08 65,387,908 B). `python3 tools/check_mirror.py`
+**Raw mirror publish status: LIVE and verified.** Remote main is `2291e3e` with tag
+`rootfs-2026-12-15.1`; public `raw.githubusercontent.com` now serves the new `MANIFEST.json`
+(`v3-2026-12-15.1`, 602,715,552 B, 9 parts, part-08 65,844,640 B). `python3 tools/check_mirror.py`
 (HEAD) and `--verify` both passed: all 9 raw parts downloaded and matched their SHA-256
-(`local mirror` in `/tmp/OmaPS4-mirror/rootfs/` also hash-verified).
+(`local mirror` in `/tmp/OmaPS4-mirror/rootfs/` also hash-verified). The clean-binary remote note:
+the live console's stale `c1b73aba` remote has been replaced with the clean `128f37ae` build.
 
 ### Single-file file.io mirror
 
 The same archive is also offered as a **manual single-file mirror** from the hero button “Download
-image mirror”: **https://limewire.com/d/jCblg#OHgb0mQWEX** (`file.io` / LimeWire, 602,258,820 B,
-SHA-256 `cf592766…678a0`, expires **2026-12-18 06:20 UTC**; keep the `#OHgb0mQWEX` fragment — it is
+image mirror”: **https://limewire.com/d/uffEY#3mWlwad800** (`file.io` / LimeWire, 602,715,552 B,
+SHA-256 `f41afaac…678a0`, expires **2026-12-18 13:10 UTC**; keep the `#3mWlwad800` fragment — it is
 the E2E key). This is a convenience mirror only:
 **Boot OmaPS4 still downloads the 9 raw mirror parts and tracks that download in the boot progress
 bar**, then sends the boot files and calls `/boot`; the file.io button does not intercept or alter
@@ -105,7 +111,12 @@ use the raw mirror for a durable/scripted download. The exact link and expiry ar
 (`/user/home/omarchy-ps4-rootfs.tar.xz.omaps4`, format `<sha256>` + newline + `<size>` + newline)
 matches the delivered rootfs, the init formats/unpacks over a valid image, records
 `/etc/omaps4-installed-rootfs`, and is idempotent on later boots (QEMU 43/43 with kernel c820e78e).
-The portal boot files carry that initramfs (c44fbbec) + bootargs (08ef65c7).
+The portal boot files carry that initramfs (7b9c56e1) + bootargs (08ef65c7). The
+`7b9c56e1` build also removes the legacy **PS4 Multiboot** screen and its on-screen
+`Credits: blue0x1` footer from the OmaPS4 boot UI: the boot screen is OmaPS4-branded
+only (`OmaPS4 | Omarchy for PlayStation 4 | open-source licences in NOTICE`), while
+upstream GPL-2.0 copyright/licence/credit attribution remains in source headers,
+`boot/NOTICE.md`, `boot/ui/NOTICE.md`, `LICENSES.md` and `THIRD_PARTY_NOTICES`.
 
 Deploy latest Head on the current console:
 - `?policy=rootfs-first` (or `imageCheck.policy = "rootfs-first"`): the freshness gate sees the old
@@ -127,27 +138,27 @@ the boot task-12 set (QEMU 43/43): known-good kernel c820e78e + OmaPS4 one-targe
 | File | Target | Size | SHA-256 | Provenance |
 | --- | --- | ---: | --- | --- |
 | `files/bzImage` | `/data/linux/boot/bzImage` | 17,445,888 | `c820e78ecf171c4a4c8740f2c5c0540b4b8024e183ffa3655560ecda922ee2e8` | /tmp/omaps4-rollback-kit (known-good old kernel; UFS-write built in, GPL-2.0) |
-| `files/initramfs.cpio.gz` | `/data/linux/boot/initramfs.cpio.gz` | 12,836,857 | `c44fbbec3b8f85e5827af364a08f1ac8f62888dc24fa16308a0c9f32e9db9b50` | boot task-12 `dist/initramfs-omaps4.cpio.gz` (QEMU 43/43; OmaPS4 UI + upgrade/overwrite + sidecar) |
+| `files/initramfs.cpio.gz` | `/data/linux/boot/initramfs.cpio.gz` | 12,836,900 | `7b9c56e158d2c2b57cd402984b8bdfd0bf29f7d2e9be8a380baae96d4e1c2c6c` | boot task-12 `dist/initramfs-omaps4.cpio.gz` (QEMU 43/43; OmaPS4 UI + upgrade/overwrite + sidecar) |
 | `files/bootargs.txt` | `/data/linux/boot/bootargs.txt` | 254 | `08ef65c7751195ea0e410562ef5257ac563d51443bf720ea36c60021309e7b8a` | boot task-12 `dist/bootargs.txt` (known-good kernel params + OmaPS4 options) |
 
 Update `config/manifest.json`, `files/`, `files/MANIFEST.sha256` and the pins in
 `tests/test_portal.py` if boot/kernel tasks ship a newer set.
 
-## Rootfs mirror (v3-2026-12-15, 9 parts)
+## Rootfs mirror (v3-2026-12-15.1, 9 parts)
 
-`omarchy-ps4-rootfs.tar.xz` = **602,258,820 B**, SHA-256
-`cf5927662512128a643efaa0e2e537b5051d71cd7d0b609dcd5ebe14a6c678a0`, version `v3-2026-12-15`
-(build `omaps4-v3-2026-12-15`, source `cb7a370+v3-wt-65c66777`, built `2026-12-15T05:22:00Z`),
-mirrored as **9 raw chunks** (8 × 67,108,864 B + 65,387,908 B) at
+`omarchy-ps4-rootfs.tar.xz` = **602,715,552 B**, SHA-256
+`f41afaace13cdab8a21c9e4263e34b22141f73bcc9df6dbd34a2bf7f75ec1a5e`, version `v3-2026-12-15.1`
+(build `omaps4-v3-2026-12-15.1`, source `1ab36b7`, built `2026-12-15T13:08:45Z`),
+mirrored as **9 raw chunks** (8 × 67,108,864 B + 65,844,640 B) at
 `https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-00..08`,
-release tag `rootfs-2026-12-15`, release asset
-`https://github.com/girnarholdings/OmaPS4-mirror/releases/download/rootfs-2026-12-15/omarchy-ps4-rootfs.tar.xz`.
+release tag `rootfs-2026-12-15.1`, release asset
+`https://github.com/girnarholdings/OmaPS4-mirror/releases/download/rootfs-2026-12-15.1/omarchy-ps4-rootfs.tar.xz`.
 Part hashes/offsets/URLs are pinned in `config/manifest.json` (`files[0]` + `rootfs`, including
 `version`/`buildId`/`sourceCommit`/`builtAt`/`releaseTag`/`releaseAsset`), `docs/rootfs-parts.json`,
 and `docs/rootfs-mirror-MANIFEST.json` (mirror snapshot; `docs/release-manifest.json` is the full
 release manifest). `tools/check_mirror.py` checks HEAD, `--verify` downloads+hashes, `--local`
 checks local chunks. Local mirror + public raw mirror verified: HEAD OK and `--verify` OK for all
-9 parts (release main `6c14cf2`, tag `rootfs-2026-12-15`).
+9 parts (release main `2291e3e`, tag `rootfs-2026-12-15.1`).
 
 - Only **one 64 MiB part** is in memory at a time; the full 602 MB is never buffered. Each
   part is uploaded in **16 MiB** chunks (was 1 MiB): zero-copy `subarray` views, sent as a
@@ -199,11 +210,11 @@ Wobkot stays MIT and is the only exploit stage. Host-side optimizations:
 
 ## Tests and evidence
 
-`python3 tests/test_portal.py` — **74/74 passed** (Chromium via Playwright, 2026-12-15):
+`python3 tests/test_portal.py` — **75/75 passed** (Chromium via Playwright, 2026-12-15):
 
-- Static pins: no profiles; rootfs first + **9 mirror parts/hashes** (v3-2026-12-15: 8 × 64 MiB +
-  65,387,908 B, contiguous offsets, version/release metadata, docs + local mirror MANIFEST match);
-  boot task-12 set (kernel c820e78e, initramfs c44fbbec, bootargs 08ef65c7) and no failed Stage B/C
+- Static pins: no profiles; rootfs first + **9 mirror parts/hashes** (v3-2026-12-15.1: 8 × 64 MiB +
+  65,844,640 B, contiguous offsets, version/release metadata, docs + local mirror MANIFEST match);
+  boot task-12 set (kernel c820e78e, initramfs 7b9c56e1, bootargs 08ef65c7) and no failed Stage B/C
   files; receiver v0.3 `11,608 B / 15bc6ef7…`; AIO loader `538048 B / f34b8269…`; Wobkot
   Afterglow-only subset; HTML no profile switch + icon sprite/image panel/PWA manifest; brand icons.
 - Home: 4 rows rootfs first; image check pending; conditional-rootfs copy; CTA; icon sprite;
@@ -271,7 +282,7 @@ Dry-run order on console:
 | `config/manifest.json → loader` | `payloads/linux-2048mb-14.02.bin`, 538,048 B, `f34b8269…` (third-party AIO raw loader). |
 | `config/manifest.json → receiver` | `http://127.0.0.1:9022`, `statePath: "/state"`, `stateTimeoutMs: 4000`, 16 MiB chunks (`chunkSizeBytes: 16777216`), `requestTimeoutMs: 120000`. |
 | `config/manifest.json → imageCheck` | `path: /user/home/omarchy-ps4.img`, `policy: auto`, min/expected sizes. |
-| `config/manifest.json → rootfs` / `files[0]` | v3-2026-12-15 rootfs: 602,258,820 B, `cf592766…`, 9 parts, version/build/source/release metadata; `docs/rootfs-parts.json` + `docs/rootfs-mirror-MANIFEST.json`. |
+| `config/manifest.json → rootfs` / `files[0]` | v3-2026-12-15.1 rootfs: 602,715,552 B, `f41afaac…`, 9 parts, version/build/source/release metadata; `docs/rootfs-parts.json` + `docs/rootfs-mirror-MANIFEST.json`. |
 | `assets/js/transport.js` | `getState`/`normalizeStateResult`, multipart rootfs, chunk upload, `/boot`. |
 | `assets/js/portal.js` | `applyImageDecision`/`localRootfsCurrent`, image UI, rootfs panel, direct-write image probe, log optimization. |
 | `assets/js/wobkot-bridge.js` | Wobkot globals + `jailbreakSuccess` → second-stage `load_bin`. |
@@ -280,9 +291,9 @@ Dry-run order on console:
 
 Portal code/tests/docs: **MIT** (`LICENSE`). Wobkot: **MIT** (ufm42; afterglow-only subset,
 `LICENSE.txt`). Barlow: **SIL OFL 1.1**. OmaPS4 brand/icons: OmaPS4 project. Boot binaries:
-known-good kernel c820e78e from rollback kit (GPL-2.0 Linux); boot task-12 initramfs c44fbbec
+known-good kernel c820e78e from rollback kit (GPL-2.0 Linux); boot task-12 initramfs 7b9c56e1
 (OmaPS4 MIT additions + GPL-2.0 runtime / ps4-multiboot lineage) and bootargs 08ef65c7; AIO loader
 third-party (GPL-2/AGPL-bundled, not MIT), receiver MIT (OmaPS4 loader task v0.3), rootfs
-v3-2026-12-15 Omarchy/Arch archive built from latest Head + branding patch (distro licenses);
-installed console image still old Nov-29 until upgrade. WebKitty: AGPL-3.0 reference only, no
+v3-2026-12-15.1 Omarchy/Arch archive built from latest Head + branding patch (distro licenses);
+existing installed images can be upgraded with `?policy=rootfs-first`. WebKitty: AGPL-3.0 reference only, no
 UI/code shipped. See `THIRD_PARTY_NOTICES.md` and `../THIRD_PARTY_NOTICES.html`.

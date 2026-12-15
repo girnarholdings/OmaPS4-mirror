@@ -83,11 +83,11 @@
             <button type="button" class="btn btn-ghost" id="view-files-btn">See the file handoff</button>
           </div>
           <div class="mirror-row">
-            <a class="btn btn-ghost btn-mirror" id="mirror-btn" href="https://limewire.com/d/jCblg#OHgb0mQWEX" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-ghost btn-mirror" id="mirror-btn" href="https://limewire.com/d/uffEY#3mWlwad800" target="_blank" rel="noopener noreferrer">
               <svg class="icon btn-icon" aria-hidden="true"><use href="#i-install" xlink:href="#i-install"></use></svg>
               <span>Download image mirror</span>
             </a>
-            <span class="mirror-note" id="mirror-note">file.io mirror · same 602 MB SHA-256 as the Boot image · expires Dec 18, 2026</span>
+            <span class="mirror-note" id="mirror-note">file.io mirror · same image SHA-256 as Boot · 602.7 MB · expires Dec 18, 2026</span>
           </div>
           <p class="hero-note" id="hero-note">Auto Wobkot → image check via GET /state → rootfs only if missing → known-good boot files → auto boot. Keep this page open.</p>
           <ul class="hero-facts" aria-label="Target and approach">
@@ -127,7 +127,7 @@
             </li>
             <li class="check is-pending" data-check="image">
               <span class="check-mark" aria-hidden="true"></span>
-              <div class="check-copy"><span class="check-title">Installed image</span><span class="check-detail">Checked at boot via loader /state — skips the 574 MB rootfs if present</span></div>
+              <div class="check-copy"><span class="check-title">Installed image</span><span class="check-detail">Checked at boot via loader /state — skips the 575 MB rootfs if present</span></div>
             </li>
             <li class="check is-pending" data-check="receiver">
               <span class="check-mark" aria-hidden="true"></span>
@@ -162,7 +162,7 @@
             <span class="flow-num" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-install" xlink:href="#i-install"></use></svg></span>
             <div class="flow-copy">
               <h3>Files → auto boot</h3>
-              <p>If a valid image exists, the 574 MB rootfs download is skipped unless policy=rootfs-first; otherwise the 9-part rootfs downloads first. Known-good kernel, initramfs and bootargs follow, then <code>/boot</code> starts the installer automatically.</p>
+              <p>If a valid image exists, the 575 MB rootfs download is skipped unless policy=rootfs-first; otherwise the 9-part rootfs downloads first. Known-good kernel, initramfs and bootargs follow, then <code>/boot</code> starts the installer automatically.</p>
             </div>
           </li>
         </ol>
@@ -172,7 +172,7 @@
         <div class="section-head">
           <div>
             <h2 id="files-title" tabindex="-1">Files delivered from this page</h2>
-            <p>The receiver checks <code>/user/home/omarchy-ps4.img</code> via <code>GET /state</code>. A valid installed image skips the 574 MB rootfs; otherwise the 9-part rootfs downloads first. The known-good boot files follow. Everything streams in chunks to the OmaPS4 loader on localhost; the browser never writes to console storage.</p>
+            <p>The receiver checks <code>/user/home/omarchy-ps4.img</code> via <code>GET /state</code>. A valid installed image skips the 575 MB rootfs; otherwise the 9-part rootfs downloads first. The known-good boot files follow. Everything streams in chunks to the OmaPS4 loader on localhost; the browser never writes to console storage.</p>
           </div>
           <div class="section-tools">
             <button type="button" class="btn btn-quiet btn-small" id="retry-files-btn">Check receiver</button>
@@ -355,7 +355,7 @@
           <li>On load it fetches only the release manifest and static assets from this site. Nothing is sent to a server until you press Boot.</li>
           <li>After you press Boot, it talks only to the OmaPS4 loader receiver on <code>127.0.0.1:9022</code> (<code>/health</code>, <code>/state</code>, <code>/upload</code>, <code>/boot</code>) and sends the files needed for this console.</li>
           <li>The browser never writes files to console storage; the loader receives the bytes and owns the write.</li>
-          <li>The receiver checks <code>/user/home/omarchy-ps4.img</code> first. If it is a valid installed image, the 574 MB rootfs download is skipped. Only when the image is missing/invalid or the local archive/sidecar is stale does the portal fetch the rootfs first from the public mirror (girnarholdings/OmaPS4-mirror on raw.githubusercontent.com), 9 parts, one 64 MiB part in memory at a time.</li>
+          <li>The receiver checks <code>/user/home/omarchy-ps4.img</code> first. If it is a valid installed image, the 575 MB rootfs download is skipped. Only when the image is missing/invalid or the local archive/sidecar is stale does the portal fetch the rootfs first from the public mirror (girnarholdings/OmaPS4-mirror on raw.githubusercontent.com), 9 parts, one 64 MiB part in memory at a time.</li>
           <li>Nothing is retained between visits except an optional local preference, if you set one. This build sets none.</li>
         </ul>
         <h3>Engine escape</h3>

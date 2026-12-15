@@ -37,12 +37,12 @@
   "files": [
     {
       "id": "rootfs",
-      "role": "Root filesystem image (v3 latest Head) \u00b7 only when the console image is missing or stale",
+      "role": "Root filesystem image (v3.1 asm-optimized head) · only when the console image is missing or stale",
       "filename": "omarchy-ps4-rootfs.tar.xz",
       "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-00",
       "targetPath": "/user/home/omarchy-ps4-rootfs.tar.xz",
-      "size": 602258820,
-      "sha256": "cf5927662512128a643efaa0e2e537b5051d71cd7d0b609dcd5ebe14a6c678a0",
+      "size": 602715552,
+      "sha256": "f41afaace13cdab8a21c9e4263e34b22141f73bcc9df6dbd34a2bf7f75ec1a5e",
       "required": true,
       "multipart": true,
       "partSizeBytes": 67108864,
@@ -53,7 +53,7 @@
           "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-00",
           "offset": 0,
           "size": 67108864,
-          "sha256": "e13be1f078fc9000e1d077b997bcf40bfc66d4ec10c476092fd5f53ddbfd7a32"
+          "sha256": "4773e5f55ff54a687a0b567cef461644dca5c5c3f86be02b6e73ef576a0e1139"
         },
         {
           "index": 1,
@@ -61,7 +61,7 @@
           "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-01",
           "offset": 67108864,
           "size": 67108864,
-          "sha256": "317516d91824664ea605d435dc116e9f00601afccdea53c28f7bd84438f2053d"
+          "sha256": "e1b6d9ca9d0c3dddc26c5f262284900b1f932ebf3eb8aebf56aae95caeb5d57d"
         },
         {
           "index": 2,
@@ -69,7 +69,7 @@
           "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-02",
           "offset": 134217728,
           "size": 67108864,
-          "sha256": "b611e4b02ccf675194c38a833a17a3082255cbd1aaeb303b859fd123cb6f76a4"
+          "sha256": "b03526d3a475a695e0cf56de07ed987e224ce17e9be22d14aeeef2c37d304a2f"
         },
         {
           "index": 3,
@@ -77,7 +77,7 @@
           "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-03",
           "offset": 201326592,
           "size": 67108864,
-          "sha256": "f2742d275d22e5b3ae651973a84114ff010e23abad704265ec66676511c5e2c7"
+          "sha256": "ceda047bce14979f87a4cfaf9df478b3af7fe7ba10d0d4fabbf150226ae7bbad"
         },
         {
           "index": 4,
@@ -85,7 +85,7 @@
           "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-04",
           "offset": 268435456,
           "size": 67108864,
-          "sha256": "00669430618c0170b1f41ba2e645a5d71a87eb7e7aefffecfea9a70cfb6885e3"
+          "sha256": "75cfcf6f559250b4c61b3a6db4226384b41b518fb6f8e6b430219aa26234e59c"
         },
         {
           "index": 5,
@@ -93,7 +93,7 @@
           "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-05",
           "offset": 335544320,
           "size": 67108864,
-          "sha256": "7b7c53f54865909942b42d1fa4de49371791a3f9c22d2eabac92778da0b1c055"
+          "sha256": "759d539f210c0e7ffc03a2360a394ed8e8866f1819d008176e991b73fecb9c09"
         },
         {
           "index": 6,
@@ -101,7 +101,7 @@
           "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-06",
           "offset": 402653184,
           "size": 67108864,
-          "sha256": "87f61bd1078f2a55904aae7b6e99de7e65cf27346c68d88fcf0401862b23b6ed"
+          "sha256": "02db2ae4eb00f362ad04308c509e4c25c86e2b73631e9cf4b37689a0c511ba19"
         },
         {
           "index": 7,
@@ -109,27 +109,27 @@
           "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-07",
           "offset": 469762048,
           "size": 67108864,
-          "sha256": "4ab479fca200649ec61f417f7b737c95b4feed21002a6feb18835fdbf92d2522"
+          "sha256": "637768a9b0617e18a2913b18bde035797a41fb3613b508ec4fc32f004f3eadb7"
         },
         {
           "index": 8,
           "name": "omarchy-ps4-rootfs.tar.xz.part-08",
           "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-08",
           "offset": 536870912,
-          "size": 65387908,
-          "sha256": "4fb339e66ed111b7bcccba18b2cc35daadcabfe3365e5b4351e03118abf98f26"
+          "size": 65844640,
+          "sha256": "5843644b84c95770c93d85245ac0e2a1777ab8036553d5094edac76e49bcb89e"
         }
       ],
       "source": "public mirror",
-      "note": "OmaPS4 v3 rootfs (v3-2026-12-15, Rust shell + branding/icons, Quickshell/Qt6 removed): 9 x 64 MiB mirror parts (last 65,387,908 B). Downloaded FIRST only when /state says the installed image is missing/invalid or the local archive/sidecar is stale vs this manifest. Part SHA-256 checked in browser; whole-image SHA-256 enforced by receiver before atomic rename; one 64 MiB part in memory at a time.",
+      "note": "OmaPS4 v3.1 rootfs (v3-2026-12-15.1, asm-optimized btver2 userspace + branding/icons): 9 x 64 MiB mirror parts (last 65,844,640 B). Downloaded FIRST only when /state says the installed image is missing/invalid or the local archive/sidecar is stale vs this manifest. Part SHA-256 checked in browser; whole-image SHA-256 enforced by receiver before atomic rename; one 64 MiB part in memory at a time.",
       "partCount": 9,
       "mirrorBaseUrl": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/",
-      "version": "v3-2026-12-15",
-      "buildId": "omaps4-v3-2026-12-15",
-      "sourceCommit": "cb7a370+v3-wt-65c66777",
-      "builtAt": "2026-12-15T05:22:00Z",
-      "releaseTag": "rootfs-2026-12-15",
-      "releaseAsset": "https://github.com/girnarholdings/OmaPS4-mirror/releases/download/rootfs-2026-12-15/omarchy-ps4-rootfs.tar.xz"
+      "version": "v3-2026-12-15.1",
+      "buildId": "omaps4-v3-2026-12-15.1",
+      "sourceCommit": "1ab36b7",
+      "builtAt": "2026-12-15T13:08:45Z",
+      "releaseTag": "rootfs-2026-12-15.1",
+      "releaseAsset": "https://github.com/girnarholdings/OmaPS4-mirror/releases/download/rootfs-2026-12-15.1/omarchy-ps4-rootfs.tar.xz"
     },
     {
       "id": "kernel",
@@ -148,8 +148,8 @@
       "filename": "initramfs.cpio.gz",
       "url": "files/initramfs.cpio.gz",
       "targetPath": "/data/linux/boot/initramfs.cpio.gz",
-      "size": 12836857,
-      "sha256": "c44fbbec3b8f85e5827af364a08f1ac8f62888dc24fa16308a0c9f32e9db9b50",
+      "size": 12836900,
+      "sha256": "7b9c56e158d2c2b57cd402984b8bdfd0bf29f7d2e9be8a380baae96d4e1c2c6c",
       "required": true,
       "note": "Boot task-12 initramfs (QEMU 43/43): sidecar-driven install/upgrade over a valid image, idempotent via /etc/omaps4-installed-rootfs, numeric progress."
     },
@@ -168,22 +168,22 @@
   "rootfs": {
     "filename": "omarchy-ps4-rootfs.tar.xz",
     "targetPath": "/user/home/omarchy-ps4-rootfs.tar.xz",
-    "size": 602258820,
-    "sizeBytes": 602258820,
-    "sha256": "cf5927662512128a643efaa0e2e537b5051d71cd7d0b609dcd5ebe14a6c678a0",
+    "size": 602715552,
+    "sizeBytes": 602715552,
+    "sha256": "f41afaace13cdab8a21c9e4263e34b22141f73bcc9df6dbd34a2bf7f75ec1a5e",
     "multipart": true,
     "partCount": 9,
     "partSizeBytes": 67108864,
     "mirrorBaseUrl": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/",
     "mirrorRepo": "girnarholdings/OmaPS4-mirror",
-    "version": "v3-2026-12-15",
-    "buildId": "omaps4-v3-2026-12-15",
-    "sourceCommit": "cb7a370+v3-wt-65c66777",
-    "builtAt": "2026-12-15T05:22:00Z",
-    "releaseTag": "rootfs-2026-12-15",
-    "releaseAsset": "https://github.com/girnarholdings/OmaPS4-mirror/releases/download/rootfs-2026-12-15/omarchy-ps4-rootfs.tar.xz",
+    "version": "v3-2026-12-15.1",
+    "buildId": "omaps4-v3-2026-12-15.1",
+    "sourceCommit": "1ab36b7",
+    "builtAt": "2026-12-15T13:08:45Z",
+    "releaseTag": "rootfs-2026-12-15.1",
+    "releaseAsset": "https://github.com/girnarholdings/OmaPS4-mirror/releases/download/rootfs-2026-12-15.1/omarchy-ps4-rootfs.tar.xz",
     "acquisition": "Delivered FIRST only when /state says the console image is not valid and the rootfs archive is not current (verified sha/size), or when policy=rootfs-first forces the latest image. Otherwise skipped. Then boot files, then /boot.",
-    "note": "v3-2026-12-15 rootfs from latest Head + branding patch; 9 x 64 MiB chunks (602,258,820 B); one part in memory at a time; loader verifies whole-image SHA-256 and writes the .omaps4 sidecar before rename."
+    "note": "v3-2026-12-15.1 rootfs from 1ab36b7 (asm-optimized btver2 userspace + branding/icons); 9 x 64 MiB chunks (602,715,552 B); one part in memory at a time; loader verifies whole-image SHA-256 and writes the .omaps4 sidecar before rename."
   },
   "loader": {
     "path": "payloads/linux-2048mb-14.02.bin",
@@ -207,8 +207,8 @@
     "policy": "auto",
     "note": "auto: skip rootfs when /state image.valid=true, download rootfs first when invalid/missing. rootfs-first: always deliver rootfs first (deploy/upgrade latest image; requires boot-side reinstall for a valid old image). skip-rootfs: never download rootfs."
   },
-  "version": "v3-2026-12-15",
-  "buildId": "omaps4-v3-2026-12-15",
-  "sourceCommit": "cb7a370+v3-wt-65c66777",
-  "builtAt": "2026-12-15T05:22:00Z"
+  "version": "v3-2026-12-15.1",
+  "buildId": "omaps4-v3-2026-12-15.1",
+  "sourceCommit": "1ab36b7",
+  "builtAt": "2026-12-15T13:08:45Z"
 }

@@ -421,7 +421,7 @@
     if (state.checks.image) {
       setCheck('image', state.checks.image.tone || 'warn', state.checks.image.detail || 'Image state checked at boot');
     } else {
-      setCheck('image', 'pending', 'Checked at boot via loader /state — skips the 574 MB rootfs if present/current');
+      setCheck('image', 'pending', 'Checked at boot via loader /state — skips the 575 MB rootfs if present/current');
     }
 
     if (state.checks.receiver) {
@@ -1649,7 +1649,7 @@
   // Fallback A (rootfs-aware): stream the 9 x 64 MiB rootfs parts and the boot
   // files directly with Wobkot fn.open/write/close when 127.0.0.1:9022 is
   // unreachable (e.g. HTTPS -> HTTP loopback blocked). Only one part is held in
-  // memory at a time; the full 574 MB image is never buffered.
+  // memory at a time; the full 575 MB image is never buffered.
   function startDirectWriteFallback(afterReturn) {
     var b = state.boot;
     if (!b || !b.active || b.failed || b.completed || b.directWriteInProgress || b.directWriteDone) return;
@@ -1672,7 +1672,7 @@
     applyImageDecision({ source: 'direct-probe', image: probed, rootfsNeeded: !(probed.known && probed.valid === true) });
     var directRfs = bootRootfsFile();
     setProgress(60, 'Direct write', 'Localhost HTTP is unavailable; writing the needed files directly with Wobkot syscalls.');
-    setBootTitle(directRfs ? 'Writing root filesystem directly' : 'Writing boot files directly', directRfs ? 'The loader receiver is not reachable over localhost, so the portal is streaming the rootfs image and boot files with Wobkot kernel syscalls — one 64 MiB part in memory at a time.' : 'Existing OmaPS4 image found — skipping the 574 MB rootfs. Writing only the known-good boot files with Wobkot kernel syscalls.');
+    setBootTitle(directRfs ? 'Writing root filesystem directly' : 'Writing boot files directly', directRfs ? 'The loader receiver is not reachable over localhost, so the portal is streaming the rootfs image and boot files with Wobkot kernel syscalls — one 64 MiB part in memory at a time.' : 'Existing OmaPS4 image found — skipping the 575 MB rootfs. Writing only the known-good boot files with Wobkot kernel syscalls.');
     appendEngine('[*] OmaPS4 portal: starting direct-write fallback (no localhost HTTP); image ' + (probed.known && probed.valid ? 'found — rootfs skipped' : 'missing/invalid — rootfs first') + '.\n');
     renderDeliveryList();
     show(dom.bootDelivery, true);
@@ -2035,7 +2035,7 @@
     setStep('installer', 'active');
     setStepDetail('installer', 'Checking the installed image');
     setProgress(65, 'Checking image', 'Receiver ready at ' + receiverBase() + '. Reading GET /state to see whether the installed image is already on the console.');
-    setBootTitle(b.mode === 'preview' ? 'Checking the console image (preview)' : 'Checking the console image', 'The receiver reports whether the OmaPS4 image is already installed; if it is valid, the 574 MB rootfs download is skipped automatically.');
+    setBootTitle(b.mode === 'preview' ? 'Checking the console image (preview)' : 'Checking the console image', 'The receiver reports whether the OmaPS4 image is already installed; if it is valid, the 575 MB rootfs download is skipped automatically.');
     showImageChecking();
     var receiver = receiverConfig();
     var token = b.token;
@@ -2053,9 +2053,9 @@
         appendEngine('[*] OmaPS4 portal: /state says rootfs is needed — downloading rootfs first, then ' + bootCount + ' boot files.\n');
       } else {
         setStepDetail('installer', imgFound ? 'Image found — sending boot files' : 'Rootfs verified current — sending boot files');
-        setBootTitle(b.mode === 'preview' ? 'Sending known-good boot files (preview)' : 'Sending known-good boot files', imgFound ? 'Existing OmaPS4 image found — the 574 MB rootfs download is skipped. Sending the ' + bootCount + ' boot files, then auto-booting.' : 'Rootfs archive is already current for this manifest (verified sha/size) — skipping the download. Sending the ' + bootCount + ' boot files, then auto-booting.');
+        setBootTitle(b.mode === 'preview' ? 'Sending known-good boot files (preview)' : 'Sending known-good boot files', imgFound ? 'Existing OmaPS4 image found — the 575 MB rootfs download is skipped. Sending the ' + bootCount + ' boot files, then auto-booting.' : 'Rootfs archive is already current for this manifest (verified sha/size) — skipping the download. Sending the ' + bootCount + ' boot files, then auto-booting.');
         setProgress(65, 'Boot files', 'Receiver ready at ' + receiverBase() + '. Rootfs skipped; sending ' + bootCount + ' known-good boot files, then auto-booting.');
-        appendEngine('[*] OmaPS4 portal: /state says rootfs is not needed (' + (imgFound ? 'valid installed image found' : 'rootfs archive verified current') + ') — skipping the 574 MB download.\n');
+        appendEngine('[*] OmaPS4 portal: /state says rootfs is not needed (' + (imgFound ? 'valid installed image found' : 'rootfs archive verified current') + ') — skipping the 575 MB download.\n');
       }
       renderDeliveryList();
       show(dom.bootDelivery, true);
@@ -2374,7 +2374,7 @@
     setProgress(100, 'Complete', preview ? (rootfsReady ? 'Preview finished — rootfs image ready and boot files delivered.' : (imageReused ? 'Preview finished — existing image reused, boot files delivered.' : 'Preview finished — no exploit was run.')) : (rootfsReady ? 'Root filesystem image ready and all files delivered.' : (imageReused ? 'Existing OmaPS4 image found — rootfs skipped and all boot files delivered.' : 'All files are delivered.')));
     if (dom.bootError && !dom.bootError.hidden) hideBootMessage();
     if (preview) {
-      setBootTitle('Preview complete', bootSkipped ? (rootfsReady ? 'The rootfs image and boot files were fetched and sent to the test receiver. The boot trigger is disabled in this manifest.' : (imageReused ? 'Existing image or verified rootfs reused — the boot files were fetched and sent to the test receiver. The boot trigger is disabled in this manifest.' : 'All files were fetched and sent to the test receiver. The boot trigger is disabled in this manifest.')) : (rootfsReady ? 'Root filesystem image first, then the boot files: all were fetched, sent in chunks to the receiver, and the boot trigger was called. On the PS4, the installer would take over with the image ready now.' : (imageReused ? 'Existing OmaPS4 image found — the 574 MB rootfs download was skipped; the boot files were fetched, sent in chunks, and the boot trigger was called. On the PS4, the installer would boot the existing image now.' : 'All files were fetched, sent in chunks to the receiver, and the boot trigger was called. On the PS4, the installer would take over now.')));
+      setBootTitle('Preview complete', bootSkipped ? (rootfsReady ? 'The rootfs image and boot files were fetched and sent to the test receiver. The boot trigger is disabled in this manifest.' : (imageReused ? 'Existing image or verified rootfs reused — the boot files were fetched and sent to the test receiver. The boot trigger is disabled in this manifest.' : 'All files were fetched and sent to the test receiver. The boot trigger is disabled in this manifest.')) : (rootfsReady ? 'Root filesystem image first, then the boot files: all were fetched, sent in chunks to the receiver, and the boot trigger was called. On the PS4, the installer would take over with the image ready now.' : (imageReused ? 'Existing OmaPS4 image found — the 575 MB rootfs download was skipped; the boot files were fetched, sent in chunks, and the boot trigger was called. On the PS4, the installer would boot the existing image now.' : 'All files were fetched, sent in chunks to the receiver, and the boot trigger was called. On the PS4, the installer would take over now.')));
     } else {
       setBootTitle('OmaPS4 is taking over', bootSkipped ? (rootfsReady ? 'The rootfs image and boot files are with the loader. The loader will continue into the installer.' : (imageReused ? 'The boot files are with the loader; the existing image is already on the console. The loader will continue into the installer.' : 'All boot files are with the loader. The loader will continue into the installer.')) : (rootfsReady ? 'The root filesystem image is ready and the boot files are delivered. The installer boot has been requested; the console display may switch to the installer now.' : (imageReused ? 'The existing OmaPS4 image was found, the boot files are delivered, and the installer boot has been requested; the console display may switch to the installer now.' : 'All boot files are delivered and the installer boot has been requested. The console display may switch to the installer now.')));
     }

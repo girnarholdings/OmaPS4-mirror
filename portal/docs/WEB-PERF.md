@@ -1,6 +1,6 @@
 # OmaPS4 portal — low-level web performance audit (task-16, 2026-12-15)
 
-Scope: the one-click path on the finalized v3 portal (`docs/portal`): 602,258,820 B rootfs
+Scope: the one-click path on the finalized v3 portal (`docs/portal`): 602,715,552 B rootfs
 streamed as 9 mirror parts → browser SHA-256 → 1 MiB `/upload` chunks to the v0.3 receiver
 on `127.0.0.1:9022` → boot files → `/boot`, plus image check (`GET /state`), Wobkot host
 loading and UI rendering. No hosting/console changes; all figures are from a working copy.
@@ -59,7 +59,7 @@ only one 16 MiB Blob (peak ≈ 80 MiB of part + chunk) instead of 32/64 MiB chun
 
 ## WebAssembly vs JS vs WebCrypto
 
-Measured on the 65,387,908 B part-08 (Node 24 / Chromium, plus pure-JS under
+Measured on the 65,844,640 B part-08 (Node 24 / Chromium, plus pure-JS under
 `--jitless` to approximate a no-JIT interpreter):
 
 | SHA-256 implementation | Throughput | 602 MB projection |
