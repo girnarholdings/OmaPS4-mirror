@@ -449,6 +449,9 @@ def main():
             check("production preflight: v0.3 receiver + AIO loader packaged", "Linux loader packaged" in payload_detail, payload_detail)
             files_detail = page.locator("[data-check=files] .check-detail").inner_text()
             check("production home: files check names known-good boot set + conditional rootfs (9 parts)", "known-good boot files" in files_detail and "rootfs only if the image is missing" in files_detail and "9 parts" in files_detail, files_detail)
+            mirror_href = page.locator("#mirror-btn").get_attribute("href") or ""
+            mirror_text = page.locator("#mirror-btn").inner_text() + " " + page.locator("#mirror-note").inner_text()
+            check("production home: file.io single-file mirror button (Boot still uses the 9 raw parts)", mirror_href.startswith("https://limewire.com/d/") and "#" in mirror_href and "file.io" in mirror_text and "expires" in mirror_text, f"href={mirror_href} text={mirror_text!r}")
             check("production home: no horizontal overflow", page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 0)
             page.screenshot(path=str(SHOTS / "home-production.png"), full_page=True)
             ctx2.close()

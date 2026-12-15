@@ -89,6 +89,18 @@ Nov-29 build** (Quickshell + Python input, no `rs/shell`). `/state` cannot inspe
 (HEAD) and `--verify` both passed: all 9 raw parts downloaded and matched their SHA-256
 (`local mirror` in `/tmp/OmaPS4-mirror/rootfs/` also hash-verified).
 
+### Single-file file.io mirror
+
+The same archive is also offered as a **manual single-file mirror** from the hero button “Download
+image mirror”: **https://limewire.com/d/jCblg#OHgb0mQWEX** (`file.io` / LimeWire, 602,258,820 B,
+SHA-256 `cf592766…678a0`, expires **2026-12-18 06:20 UTC**; keep the `#OHgb0mQWEX` fragment — it is
+the E2E key). This is a convenience mirror only:
+**Boot OmaPS4 still downloads the 9 raw mirror parts and tracks that download in the boot progress
+bar**, then sends the boot files and calls `/boot`; the file.io button does not intercept or alter
+the installer path. The file.io link is E2E-encrypted and time-limited — keep the `#fragment`, and
+use the raw mirror for a durable/scripted download. The exact link and expiry are pinned in
+`index.html` (`#mirror-btn`, `#mirror-note`) and asserted by `tests/test_portal.py`.
+
 **Boot task-12 supports upgrade/overwrite**: when a verified sidecar
 (`/user/home/omarchy-ps4-rootfs.tar.xz.omaps4`, format `<sha256>` + newline + `<size>` + newline)
 matches the delivered rootfs, the init formats/unpacks over a valid image, records

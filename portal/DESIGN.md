@@ -147,6 +147,15 @@ Supersedes the v3/v3.1 rootfs numbers (old 793,080,268 B / 12 parts / `1d8d7ed2�
 - **Mirror publish:** LIVE + verified. Remote main `6c14cf2`, tag `rootfs-2026-12-15`; public raw.githubusercontent.com now serves new MANIFEST (v3-2026-12-15, 602,258,820 B, 9 parts, part-08 65,387,908 B). `tools/check_mirror.py` HEAD OK and `--verify` OK for all 9 raw parts (SHA-256 match); local `/tmp/OmaPS4-mirror/rootfs/` also verified.
 - **Tests:** `tests/test_portal.py` **74/74** (9-part manifest/offset/size/hash/version pins, docs + local mirror MANIFEST match, freshness gate + boot task-12 pins all still pass).
 
+### Single-file file.io mirror (manual, not the boot path)
+
+The hero has a secondary **Download image mirror** button pointing at the file.io / LimeWire
+single-file upload of this exact v3 rootfs (`602,258,820` B, SHA-256 `cf592766…678a0`, 3-day expiry,
+keep the `#fragment`). It is a manual convenience mirror only: Boot still streams the 9 raw
+`raw.githubusercontent.com` parts with tracked progress and then `/boot`. No file.io fetch, CORS
+proxy, download interception or service worker is involved, so the installer path stays offline-
+independent and testable.
+
 
 ## v3.3 update — low-level web path optimization (task-16, 2026-12-15)
 
