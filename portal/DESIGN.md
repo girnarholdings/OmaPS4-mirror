@@ -146,7 +146,7 @@ Supersedes the v3/v3.1 rootfs numbers (old 793,080,268 B / 12 parts / `1d8d7ed2�
 - **Freshness gate unchanged and essential:** old console archive/sidecar is stale vs new manifest sha/size; `rootfs-first` downloads the 9-part v3 archive first, boot task-12 init upgrades the valid old image and records `/etc/omaps4-installed-rootfs`; after that verified sidecar matches → skip. `auto` with valid old image still skips until upgraded.
 - **Optimized userspace baked in:** the v3-2026-12-15.1 archive is rebuilt from main `1ab36b7` with the btver2 asm patches (`girnar-shell` `fb6872f3…`, `girnar-input` `175e2eff…`, `girnar-status` `a203300b…`, `girnar-remote` clean `128f37ae…`, `girnar-tube` `9a50cae8…`, `girnar-warm-cache` `b9c475f5…`, `girnar-airplay-recv` `101ce30e…`). The stale asm candidate remote `c1b73aba` is not shipped; the live console was updated to clean `128f37ae` too. Previous release `rootfs-2026-12-15` (`cf5927…`, pre-asm) kept for rollback.
 - **Mirror publish:** LIVE + verified. Remote main `2291e3e`, tag `rootfs-2026-12-15.1`; public raw.githubusercontent.com now serves new MANIFEST (v3-2026-12-15.1, 602,715,552 B, 9 parts, part-08 65,844,640 B). `tools/check_mirror.py` HEAD OK and `--verify` OK for all 9 raw parts (SHA-256 match); local `/tmp/OmaPS4-mirror/rootfs/` also verified.
-- **Tests:** `tests/test_portal.py` **75/75** (9-part manifest/offset/size/hash/version pins, docs + local mirror MANIFEST match, freshness gate, file.io mirror button and credit-free boot pins all pass).
+- **Tests:** `tests/test_portal.py` **76/76** (9-part manifest/offset/size/hash/version pins, docs + local mirror MANIFEST match, freshness gate, file.io mirror button and credit-free boot pins all pass).
 
 ### Single-file file.io mirror (manual, not the boot path)
 
@@ -182,7 +182,7 @@ Full audit, measurements and rejected options: `docs/WEB-PERF.md`.
   SHA-256 (the final chunk triggers it) headroom on PS4 CPU/disk.
 - **Measured before/after (host, local mirror, real receiver source, 3 runs each)**:
   click → preview complete **35.03 s → 6.36 s** (~5.5x, −82%), `/upload` requests
-  **606 → 40**, part/whole SHA-256 disk match, tests **74/74**.
+  **606 → 40**, part/whole SHA-256 disk match, tests **76/76**.
 - **No WebAssembly shipped**: Sony PS4 Web Content Guidelines v11.00 list Web Assembly as
   unavailable (PS4 browser is Safari 15.4-era WebKit with JIT disabled); on desktop a
   clang-built WASM SHA-256 (322 MB/s) loses to WebCrypto (~1.4–2.3 GB/s) and only ties JIT
@@ -190,3 +190,17 @@ Full audit, measurements and rejected options: `docs/WEB-PERF.md`.
   path is kept; on non-secure contexts the receiver's whole-image SHA-256 remains the check.
 - **Not changed**: receiver payload, boot files, manifest SHA/size pins, Wobkot vendored
   modules, boot flow, UI. Test only gains `OMAPS4_PORTAL_DIR` override (default unchanged).
+
+
+## v3.4 landing redesign — compact speed / remote / casting (2026-12-15)
+
+**Surface Mode:** Persuade/Experience with an embedded Operate action (Boot OmaPS4).
+**User + job:** PS4 owner on a couch or desktop wants to see why OmaPS4 is fast, what the phone remote and AirPlay casting do, and start the one-click boot.
+**First-read object:** the headline “The PS4, rebuilt for the couch.” beside the live Home-on-TV + paired-phone visual; **Boot OmaPS4** is the dominant action.
+**Primary action:** Boot OmaPS4 (second: Handoff details; mirror download stays manual).
+**Stack & runtime choice:** existing static HTML/CSS/vanilla JS; no framework, no new fetch path. Three WebP screenshots total ~57 KB (Home 19 KB, remote 15 KB, AirPlay 23 KB), lazy-loaded except the hero TV.
+**Density & layout model:** compact editorial + asymmetric bento: hero → preflight strip → speed band (one dominant 126 GB/s cell + four cells) → AirPlay/remote bento cards → four-item couch strip → three-move flow → file handoff. No equal-weight KPI grid, no decorative eyebrow, no purple/AI glow.
+**Responsive priority:** 1440×900 shows hero + preflight + speed + feature row above the fold; 390×844 stacks hero visual, checks (1 col), speed, cards, and keeps 0 px horizontal overflow and ≥44 px controls.
+**Forbidden defaults:** framework bloat, decorative kickers/eyebrows, mystery bars, auto-playing video, 1 MiB chunks.
+**Finish evidence:** `tests/test_portal.py` **76/76** including showcase text and image-load checks; screenshots `home-desktop.png`, `home-production.png`, `home-mobile.png`; live at `/OmaPS4/portal/`.
+

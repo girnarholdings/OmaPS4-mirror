@@ -452,6 +452,9 @@ def main():
             mirror_href = page.locator("#mirror-btn").get_attribute("href") or ""
             mirror_text = page.locator("#mirror-btn").inner_text() + " " + page.locator("#mirror-note").inner_text()
             check("production home: file.io single-file mirror button (Boot still uses the 9 raw parts)", mirror_href.startswith("https://limewire.com/d/") and "#" in mirror_href and "file.io" in mirror_text and "expires" in mirror_text, f"href={mirror_href} text={mirror_text!r}")
+            showcase = page.locator("#speed-title").inner_text() + " " + page.locator(".feature-cast").inner_text() + " " + page.locator(".feature-remote").inner_text()
+            shots_ok = page.evaluate("() => Array.from(document.querySelectorAll('.hero-stage img, .feature-shot img')).every(i => i.complete && i.naturalWidth > 0)")
+            check("production home: compact speed/remote/casting showcase + screenshots loaded", "Fast where it counts" in showcase and "Cast from iPhone or Mac" in showcase and "Your phone is the remote" in showcase and shots_ok, f"shots_ok={shots_ok}")
             check("production home: no horizontal overflow", page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 0)
             page.screenshot(path=str(SHOTS / "home-production.png"), full_page=True)
             ctx2.close()

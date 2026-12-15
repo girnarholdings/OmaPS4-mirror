@@ -15,7 +15,7 @@ click -> auto Wobkot Afterglow (MIT, no HEN)
       -> portal bridge calls global load_bin("payloads/linux-2048mb-14.02.bin") -> auto boot
 ```
 
-Status: portal/transport/UI tested in Chromium/Playwright (74/74); Wobkot exploit, AIO loader
+Status: portal/transport/UI tested in Chromium/Playwright (76/76); Wobkot exploit, AIO loader
 and Linux boot remain PS4-only. No push, no console touch.
 
 ## Quick start
@@ -128,6 +128,10 @@ Deploy latest Head on the current console:
   until the image is upgraded; then it boots the upgraded image.
 Portal work does not recreate the OS shell; it ships the latest Head artifacts once packaged.
 
+## Compact landing (2026-12-15)
+
+The portal home is a compact speed/remote/casting landing: OmaPS4 wordmark -> **Boot OmaPS4** -> live Home + paired phone remote visual, a six-item console-check strip, a measured speed band (126 GB/s GDDR5, 2.8 TFLOPS, 0.38 s warm Home, 569 ns input p50, 6.4 s 602 MB stream), **AirPlay 2** and **phone remote** feature cards with real console screenshots, a three-move boot flow and the compact file handoff. Boot overlay, receiver/transport, file.io mirror button and `/state` logic are unchanged. Tests now assert the showcase and that the WebP screenshots load: **76/76**.
+
 ## Boot files (boot task-12; kernel known-good)
 
 Per direction, the portal does **not** ship the failed Stage B/C boot set blind. `files/` now carry
@@ -210,7 +214,7 @@ Wobkot stays MIT and is the only exploit stage. Host-side optimizations:
 
 ## Tests and evidence
 
-`python3 tests/test_portal.py` — **75/75 passed** (Chromium via Playwright, 2026-12-15):
+`python3 tests/test_portal.py` — **76/76 passed** (Chromium via Playwright, 2026-12-15):
 
 - Static pins: no profiles; rootfs first + **9 mirror parts/hashes** (v3-2026-12-15.1: 8 × 64 MiB +
   65,844,640 B, contiguous offsets, version/release metadata, docs + local mirror MANIFEST match);

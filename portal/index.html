@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0b0f">
-  <title>OmaPS4 — One-click boot for PS4</title>
-  <meta name="description" content="OmaPS4 portal: one click on the PS4 browser runs Wobkot (MIT), starts the OmaPS4 loader, and streams the installer its boot files. No HEN, no FTP, nothing staged.">
-  <meta property="og:title" content="OmaPS4 — One-click boot for PS4">
-  <meta property="og:description" content="Omarchy, re-engineered for PlayStation 4. One click from OrbisOS to the installer.">
+  <title>OmaPS4 — the PS4, rebuilt for the couch</title>
+  <meta name="description" content="One click from OrbisOS into a native 1080p60 Omarchy console: 126 GB/s GDDR5, AirPlay 2 casting, a zero-install phone remote and a 0.38 s Rust UI.">
+  <meta property="og:title" content="OmaPS4 — the PS4, rebuilt for the couch">
+  <meta property="og:description" content="AirPlay 2, phone remote and a native Rust console on a PS4. One click from OrbisOS.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/brand/social-card.png">
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
@@ -69,18 +69,18 @@
     </header>
 
     <main id="main" class="main">
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero hero-compact" aria-labelledby="hero-title">
         <div class="hero-copy">
           <img class="hero-logo" src="assets/brand/omaps4-logo.svg" alt="OmaPS4" width="1116" height="210">
-          <h1 id="hero-title">One click from OrbisOS to the OmaPS4 installer.</h1>
-          <p class="lead">OmaPS4 is Omarchy, re-engineered for PlayStation 4. One click runs Wobkot (MIT), checks whether the OmaPS4 image is already on the console, downloads the rootfs only if it is missing, then sends the known-good boot files and boots automatically — no HEN, no menu, nothing staged.</p>
+          <h1 id="hero-title">The PS4, rebuilt for the couch.</h1>
+          <p class="lead">One click drops OrbisOS into a native 1080p60 Omarchy console — Rust-fast, phone-controlled and AirPlay 2 ready. No HEN, no menu, nothing staged.</p>
           <div class="cta-row">
             <button type="button" class="btn btn-primary btn-boot" id="boot-btn">
               <svg class="icon btn-icon" aria-hidden="true"><use href="#i-boot" xlink:href="#i-boot"></use></svg>
               <span id="boot-btn-label">Boot OmaPS4</span>
               <svg class="btn-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.75 9h10.5M9.75 4.5 14.25 9l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <button type="button" class="btn btn-ghost" id="view-files-btn">See the file handoff</button>
+            <button type="button" class="btn btn-ghost" id="view-files-btn">Handoff details</button>
           </div>
           <div class="mirror-row">
             <a class="btn btn-ghost btn-mirror" id="mirror-btn" href="https://limewire.com/d/uffEY#3mWlwad800" target="_blank" rel="noopener noreferrer">
@@ -89,58 +89,128 @@
             </a>
             <span class="mirror-note" id="mirror-note">file.io mirror · same image SHA-256 as Boot · 602.7 MB · expires Dec 18, 2026</span>
           </div>
-          <p class="hero-note" id="hero-note">Auto Wobkot → image check via GET /state → rootfs only if missing → known-good boot files → auto boot. Keep this page open.</p>
+          <p class="hero-note" id="hero-note">One click: Wobkot → loader handoff → image check → boot files → installer. Keep this page open.</p>
           <ul class="hero-facts" aria-label="Target and approach">
             <li>PS4 fat · CUH-1216A · Baikal</li>
             <li>Firmware 14.02</li>
+            <li>Rust + GLES 3.2</li>
             <li>Wobkot (MIT) · no HEN</li>
-            <li>Auto image check</li>
           </ul>
+          <nav class="hero-links" aria-label="On this page">
+            <a href="#speed">Speed</a>
+            <a href="#showcase">Remote &amp; casting</a>
+            <a href="#files">Handoff</a>
+          </nav>
         </div>
-
-        <aside class="readiness" aria-labelledby="readiness-title">
-          <div class="readiness-head">
-            <h2 class="panel-title" id="readiness-title">Console check</h2>
-            <span class="panel-tag">Local only</span>
-          </div>
-          <dl class="spec-list">
-            <div><dt>Target</dt><dd>PS4 fat · CUH-1216A (Baikal)</dd></div>
-            <div><dt>Firmware</dt><dd id="check-fw">14.02</dd></div>
-            <div><dt>Exploit chain</dt><dd id="check-chain">Wobkot Afterglow</dd></div>
-          </dl>
-          <ul class="checks" id="checks">
-            <li class="check is-pending" data-check="console">
-              <span class="check-mark" aria-hidden="true"></span>
-              <div class="check-copy"><span class="check-title">PS4 browser</span><span class="check-detail">Checking this browser…</span></div>
-            </li>
-            <li class="check is-pending" data-check="firmware">
-              <span class="check-mark" aria-hidden="true"></span>
-              <div class="check-copy"><span class="check-title">Firmware 14.02</span><span class="check-detail">Waiting to read the console version…</span></div>
-            </li>
-            <li class="check is-pending" data-check="payload">
-              <span class="check-mark" aria-hidden="true"></span>
-              <div class="check-copy"><span class="check-title">Handoff payload</span><span class="check-detail">Reading release manifest…</span></div>
-            </li>
-            <li class="check is-pending" data-check="files">
-              <span class="check-mark" aria-hidden="true"></span>
-              <div class="check-copy"><span class="check-title">Boot files</span><span class="check-detail">Loading file manifest…</span></div>
-            </li>
-            <li class="check is-pending" data-check="image">
-              <span class="check-mark" aria-hidden="true"></span>
-              <div class="check-copy"><span class="check-title">Installed image</span><span class="check-detail">Checked at boot via loader /state — skips the 575 MB rootfs if present</span></div>
-            </li>
-            <li class="check is-pending" data-check="receiver">
-              <span class="check-mark" aria-hidden="true"></span>
-              <div class="check-copy"><span class="check-title">Loader receiver</span><span class="check-detail">Checked when Boot starts</span></div>
-            </li>
-          </ul>
-          <p class="readiness-foot">Everything above is checked locally in this page. No analytics, no accounts, no telemetry.</p>
-        </aside>
+        <div class="hero-stage" aria-label="OmaPS4 Home on the TV and its phone remote">
+          <figure class="tv-frame">
+            <img src="assets/shots/home.webp" alt="OmaPS4 Home running on a PS4: Apps with RetroArch, Tube and Terminal, System with Settings and Power off" width="1280" height="720" fetchpriority="high" decoding="async">
+            <figcaption><span>Home, live on Liverpool</span><span class="tnum tv-meta">1080p60 · 0.38 s warm</span></figcaption>
+          </figure>
+          <figure class="phone-frame">
+            <img src="assets/shots/remote.webp" alt="OmaPS4 phone remote paired to the console, showing D-pad, face buttons, trackpad and volume" width="390" height="844" decoding="async">
+          </figure>
+        </div>
       </section>
 
-      <section class="flow" aria-labelledby="flow-title">
+      <section class="preflight-panel" aria-labelledby="readiness-title">
+        <div class="preflight-copy">
+          <h2 class="panel-title" id="readiness-title">Console check</h2>
+          <p class="preflight-line">PS4 fat · CUH-1216A (Baikal) · FW <span id="check-fw">14.02</span> · <span id="check-chain">Wobkot Afterglow</span></p>
+          <p class="readiness-foot">Checked locally in this page. No analytics, no accounts, no telemetry.</p>
+        </div>
+        <ul class="checks" id="checks">
+          <li class="check is-pending" data-check="console">
+            <span class="check-mark" aria-hidden="true"></span>
+            <div class="check-copy"><span class="check-title">PS4 browser</span><span class="check-detail">Checking this browser…</span></div>
+          </li>
+          <li class="check is-pending" data-check="firmware">
+            <span class="check-mark" aria-hidden="true"></span>
+            <div class="check-copy"><span class="check-title">Firmware 14.02</span><span class="check-detail">Waiting to read the console version…</span></div>
+          </li>
+          <li class="check is-pending" data-check="payload">
+            <span class="check-mark" aria-hidden="true"></span>
+            <div class="check-copy"><span class="check-title">Handoff payload</span><span class="check-detail">Reading release manifest…</span></div>
+          </li>
+          <li class="check is-pending" data-check="files">
+            <span class="check-mark" aria-hidden="true"></span>
+            <div class="check-copy"><span class="check-title">Boot files</span><span class="check-detail">Loading file manifest…</span></div>
+          </li>
+          <li class="check is-pending" data-check="image">
+            <span class="check-mark" aria-hidden="true"></span>
+            <div class="check-copy"><span class="check-title">Installed image</span><span class="check-detail">Checked at boot via loader /state — skips the 575 MB rootfs if present</span></div>
+          </li>
+          <li class="check is-pending" data-check="receiver">
+            <span class="check-mark" aria-hidden="true"></span>
+            <div class="check-copy"><span class="check-title">Loader receiver</span><span class="check-detail">Checked when Boot starts</span></div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="speed-band" id="speed" aria-labelledby="speed-title">
+        <div class="speed-head">
+          <h2 id="speed-title">Fast where it counts.</h2>
+          <p>Measured on the console itself — not a synthetic sheet.</p>
+        </div>
+        <div class="speed-grid">
+          <div class="speed-main">
+            <span class="speed-num tnum">126<span>GB/s</span></span>
+            <span class="speed-name">GDDR5 copy bandwidth</span>
+            <span class="speed-note">256-bit · full clock · vkprobe2 copy</span>
+          </div>
+          <div class="speed-cell"><span class="speed-num tnum">2.8<span>TF</span></span><span class="speed-name">FP32 compute</span></div>
+          <div class="speed-cell"><span class="speed-num tnum">0.38<span>s</span></span><span class="speed-name">warm Home draw</span></div>
+          <div class="speed-cell"><span class="speed-num tnum">569<span>ns</span></span><span class="speed-name">input p50 latency</span></div>
+          <div class="speed-cell"><span class="speed-num tnum">6.4<span>s</span></span><span class="speed-name">602 MB streamed to the receiver</span></div>
+        </div>
+      </section>
+
+      <section class="showcase" id="showcase" aria-labelledby="showcase-title">
+        <div class="section-head compact-head">
+          <div>
+            <h2 id="showcase-title">Casting and control that feel native.</h2>
+            <p>AirPlay 2 in Rust. A phone remote with no app. Both on the same box, behind one PIN.</p>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <article class="feature feature-cast">
+            <div class="feature-copy">
+              <span class="feature-tag">AirPlay 2 · BoltCast</span>
+              <h3>Cast from iPhone or Mac. No dongle.</h3>
+              <p>Control Center → Screen Mirroring → <strong>OmaPS4-rs</strong>. H.264 lands on VA-API and goes straight to Liverpool GLES 3.2 as an NV12 DMA-BUF — 60 fps, PipeWire audio, no dropped frames.</p>
+              <ul class="feature-stats">
+                <li><strong>1.61 ms</strong> convert per 1080p frame</li>
+                <li><strong>5.86 ms</strong> end-to-end</li>
+                <li><strong>0</strong> dropped frames</li>
+              </ul>
+            </div>
+            <figure class="feature-shot"><img src="assets/shots/airplay.webp" alt="OmaPS4 remote showing the AirPlay Rust controls listening as OmaPS4-rs on port 7500" width="390" height="844" loading="lazy" decoding="async"></figure>
+          </article>
+          <article class="feature feature-remote">
+            <div class="feature-copy">
+              <span class="feature-tag">Phone remote · girnar-remote</span>
+              <h3>Your phone is the remote.</h3>
+              <p>Open <code>http://ps4:8090</code> on the LAN or Tailscale and pair once with a six-digit PIN. Full pad, trackpad, keyboard, YouTube search and cast, Bluetooth pairing, the Games dropzone, and AirPlay controls.</p>
+              <ul class="feature-stats">
+                <li><strong>Zero install</strong> · one web page</li>
+                <li><strong>6-digit</strong> PIN pairing</li>
+                <li><strong>LAN + Tailscale</strong> · UFW + key-only SSH</li>
+              </ul>
+            </div>
+            <figure class="feature-shot"><img src="assets/shots/remote.webp" alt="OmaPS4 phone remote paired to the console, with D-pad, face buttons, trackpad and volume" width="390" height="844" loading="lazy" decoding="async"></figure>
+          </article>
+        </div>
+        <div class="couch-strip" aria-label="Also on the console">
+          <div class="couch-item"><h3>RetroArch</h3><p>18 cores on RADV Vulkan, DualShock 4 mapped.</p></div>
+          <div class="couch-item"><h3>Tube</h3><p>1080p60 at 3.0% CPU — VA-API, not Electron.</p></div>
+          <div class="couch-item"><h3>Files</h3><p>Jailed ~/Games dropzone; no FTP, no HEN.</p></div>
+          <div class="couch-item"><h3>Bluetooth</h3><p>DS4 / DualSense and audio pairing from the phone.</p></div>
+        </div>
+      </section>
+
+      <section class="flow flow-compact" aria-labelledby="flow-title">
         <div class="flow-head">
-          <h2 id="flow-title">What happens after you press Boot</h2>
+          <h2 id="flow-title">One click. Three moves.</h2>
           <p>The overlay shows every stage and where it stops. If the exploit fails, the page stays up with the engine log and a reload path.</p>
         </div>
         <ol class="flow-list">
@@ -148,31 +218,31 @@
             <span class="flow-num" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-unlock" xlink:href="#i-unlock"></use></svg></span>
             <div class="flow-copy">
               <h3>Jailbreak</h3>
-              <p>Wobkot Afterglow (MIT) escapes OrbisOS and patches root credentials. No HEN, no WebKitty stage, no menu — the exploit starts by itself on click.</p>
+              <p>Wobkot Afterglow (MIT) patches root. No HEN, no WebKitty stage, no menu.</p>
             </div>
           </li>
           <li>
             <span class="flow-num" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-chip" xlink:href="#i-chip"></use></svg></span>
             <div class="flow-copy">
-              <h3>Loader handoff + image check</h3>
-              <p>Wobkot runs the raw <code>.bin</code> receiver on a pthread. It listens on <code>127.0.0.1:9022</code> and reports <code>GET /state</code>: is <code>/user/home/omarchy-ps4.img</code> already valid, and is the rootfs archive complete?</p>
+              <h3>Image check</h3>
+              <p>The receiver reports on <code>GET /state</code>. A valid image skips the 575 MB rootfs.</p>
             </div>
           </li>
           <li>
             <span class="flow-num" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-install" xlink:href="#i-install"></use></svg></span>
             <div class="flow-copy">
-              <h3>Files → auto boot</h3>
-              <p>If a valid image exists, the 575 MB rootfs download is skipped unless policy=rootfs-first; otherwise the 9-part rootfs downloads first. Known-good kernel, initramfs and bootargs follow, then <code>/boot</code> starts the installer automatically.</p>
+              <h3>Install → boot</h3>
+              <p>Missing or stale image: 9-part rootfs first, then boot files, then <code>/boot</code>.</p>
             </div>
           </li>
         </ol>
       </section>
 
-      <section class="handoff" id="files" aria-labelledby="files-title">
+      <section class="handoff handoff-compact" id="files" aria-labelledby="files-title">
         <div class="section-head">
           <div>
             <h2 id="files-title" tabindex="-1">Files delivered from this page</h2>
-            <p>The receiver checks <code>/user/home/omarchy-ps4.img</code> via <code>GET /state</code>. A valid installed image skips the 575 MB rootfs; otherwise the 9-part rootfs downloads first. The known-good boot files follow. Everything streams in chunks to the OmaPS4 loader on localhost; the browser never writes to console storage.</p>
+            <p>The receiver checks <code>/user/home/omarchy-ps4.img</code> via <code>GET /state</code>. A valid installed image skips the 575 MB rootfs; otherwise the 9-part rootfs downloads first, then the known-good boot files. Everything streams to the OmaPS4 loader on localhost; the browser never writes to console storage.</p>
           </div>
           <div class="section-tools">
             <button type="button" class="btn btn-quiet btn-small" id="retry-files-btn">Check receiver</button>
@@ -185,16 +255,9 @@
         <div class="file-table-wrap">
           <table class="file-table" aria-describedby="delivery-summary">
             <thead>
-              <tr>
-                <th scope="col">File</th>
-                <th scope="col">Size</th>
-                <th scope="col">Console destination</th>
-                <th scope="col">Status</th>
-              </tr>
+              <tr><th scope="col">File</th><th scope="col">Size</th><th scope="col">Console destination</th><th scope="col">Status</th></tr>
             </thead>
-            <tbody id="file-tbody">
-              <tr class="files-empty-row"><td colspan="4">Loading file manifest…</td></tr>
-            </tbody>
+            <tbody id="file-tbody"><tr class="files-empty-row"><td colspan="4">Loading file manifest…</td></tr></tbody>
           </table>
         </div>
         <p class="handoff-note" id="delivery-summary">Loading file manifest…</p>
@@ -203,7 +266,7 @@
 
     <footer class="footer">
       <div class="footer-meta">
-        <span>OmaPS4 v3 portal · MIT</span>
+        <span>OmaPS4 v3.1 · MIT</span>
         <span>Wobkot (MIT) · no HEN</span>
         <span>Barlow typeface (OFL)</span>
       </div>
