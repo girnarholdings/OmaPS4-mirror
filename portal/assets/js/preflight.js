@@ -156,7 +156,12 @@
     };
   }
 
-  function headRequest(url, timeoutMs) {
+  // GET (not HEAD) so the measured size is the decoded file length. GitHub
+  // Pages serves `.bin` payloads with gzip, where HEAD's Content-Length is the
+  // compressed wire size (e.g. 7.2 KB for an 11.3 KB payload) and would falsely
+  // fail the manifest size gate on the live site. The browser decompresses a
+  // GET, so arrayBuffer().byteLength is the true file size.
+  function sizeRequest(url, timeoutMs) {
     return new Promise(function (resolve) {
       var xhr;
       try { xhr = new XMLHttpRequest(); } catch (e) {
@@ -170,12 +175,12 @@
         resolve(result);
       }
       try {
-        xhr.open('HEAD', url, true);
+        xhr.open('GET', url, true);
+        xhr.responseType = 'arraybuffer';
         xhr.timeout = timeoutMs || 8000;
         xhr.onload = function () {
           var len = null;
-          try { len = parseInt(xhr.getResponseHeader('Content-Length'), 10); } catch (e) {}
-          if (isNaN(len)) len = null;
+          try { len = xhr.response ? xhr.response.byteLength : null; } catch (e) {}
           finish({ ok: xhr.status >= 200 && xhr.status < 300, status: xhr.status, size: len });
         };
         xhr.onerror = function () { finish({ ok: false, status: 0, error: 'network' }); };
@@ -192,7 +197,7 @@
     if (!path) {
       return Promise.resolve({ ok: false, status: 0, reason: 'missing-path' });
     }
-    return headRequest(path, timeoutMs || 8000).then(function (res) {
+    return sizeRequest(path, timeoutMs || 8000).then(function (res) {
       if (!res.ok) {
         res.reason = res.status === 404 ? 'missing' : (res.error || 'http-' + res.status);
         return res;
