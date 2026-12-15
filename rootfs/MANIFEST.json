@@ -8,84 +8,1165 @@
   "target": "/user/home/omarchy-ps4-rootfs.tar.xz",
   "size": 602715552,
   "sha256": "f41afaace13cdab8a21c9e4263e34b22141f73bcc9df6dbd34a2bf7f75ec1a5e",
-  "chunk_bytes": 67108864,
-  "part_count": 9,
+  "chunk_bytes": 4194304,
+  "part_count": 144,
   "parts": [
     {
       "index": 0,
-      "name": "omarchy-ps4-rootfs.tar.xz.part-00",
-      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-00",
+      "name": "omarchy-ps4-rootfs.tar.xz.part-000",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-000",
       "offset": 0,
-      "size": 67108864,
-      "sha256": "4773e5f55ff54a687a0b567cef461644dca5c5c3f86be02b6e73ef576a0e1139"
+      "size": 4194304,
+      "sha256": "e0f7f3869c94e3bd460d8bdf2a93499a2dddcca15f8ed62ac02ec7a1750a62b7"
     },
     {
       "index": 1,
-      "name": "omarchy-ps4-rootfs.tar.xz.part-01",
-      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-01",
-      "offset": 67108864,
-      "size": 67108864,
-      "sha256": "e1b6d9ca9d0c3dddc26c5f262284900b1f932ebf3eb8aebf56aae95caeb5d57d"
+      "name": "omarchy-ps4-rootfs.tar.xz.part-001",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-001",
+      "offset": 4194304,
+      "size": 4194304,
+      "sha256": "8235eed6248980b8d432f50cbb7ada339230786e2ea61fa4c14bdee596958b98"
     },
     {
       "index": 2,
-      "name": "omarchy-ps4-rootfs.tar.xz.part-02",
-      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-02",
-      "offset": 134217728,
-      "size": 67108864,
-      "sha256": "b03526d3a475a695e0cf56de07ed987e224ce17e9be22d14aeeef2c37d304a2f"
+      "name": "omarchy-ps4-rootfs.tar.xz.part-002",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-002",
+      "offset": 8388608,
+      "size": 4194304,
+      "sha256": "982b2ac858aa6f986860bc6202ba7f0dc61b3b27c0ca1d9d9aab430a7eb07ff5"
     },
     {
       "index": 3,
-      "name": "omarchy-ps4-rootfs.tar.xz.part-03",
-      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-03",
-      "offset": 201326592,
-      "size": 67108864,
-      "sha256": "ceda047bce14979f87a4cfaf9df478b3af7fe7ba10d0d4fabbf150226ae7bbad"
+      "name": "omarchy-ps4-rootfs.tar.xz.part-003",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-003",
+      "offset": 12582912,
+      "size": 4194304,
+      "sha256": "801f9f1711d06f654effbadf1516886f921d3e05eaed57ee4f8fe98fe1ad7001"
     },
     {
       "index": 4,
-      "name": "omarchy-ps4-rootfs.tar.xz.part-04",
-      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-04",
-      "offset": 268435456,
-      "size": 67108864,
-      "sha256": "75cfcf6f559250b4c61b3a6db4226384b41b518fb6f8e6b430219aa26234e59c"
+      "name": "omarchy-ps4-rootfs.tar.xz.part-004",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-004",
+      "offset": 16777216,
+      "size": 4194304,
+      "sha256": "1bc2e4d9b03ee40dbccdf654d72f5e0daa36b9a5ec1eb3d87d3891ac32162e89"
     },
     {
       "index": 5,
-      "name": "omarchy-ps4-rootfs.tar.xz.part-05",
-      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-05",
-      "offset": 335544320,
-      "size": 67108864,
-      "sha256": "759d539f210c0e7ffc03a2360a394ed8e8866f1819d008176e991b73fecb9c09"
+      "name": "omarchy-ps4-rootfs.tar.xz.part-005",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-005",
+      "offset": 20971520,
+      "size": 4194304,
+      "sha256": "43639acdc5d3f429015a7018c2d52084a3d75dff83fd2359afda639f3cc188e2"
     },
     {
       "index": 6,
-      "name": "omarchy-ps4-rootfs.tar.xz.part-06",
-      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-06",
-      "offset": 402653184,
-      "size": 67108864,
-      "sha256": "02db2ae4eb00f362ad04308c509e4c25c86e2b73631e9cf4b37689a0c511ba19"
+      "name": "omarchy-ps4-rootfs.tar.xz.part-006",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-006",
+      "offset": 25165824,
+      "size": 4194304,
+      "sha256": "c1f750b5af20f25ff878bbab48138872ace402cd506b041159832beabfe5a471"
     },
     {
       "index": 7,
-      "name": "omarchy-ps4-rootfs.tar.xz.part-07",
-      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-07",
-      "offset": 469762048,
-      "size": 67108864,
-      "sha256": "637768a9b0617e18a2913b18bde035797a41fb3613b508ec4fc32f004f3eadb7"
+      "name": "omarchy-ps4-rootfs.tar.xz.part-007",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-007",
+      "offset": 29360128,
+      "size": 4194304,
+      "sha256": "70cbadd7b1f91ecbfeb8f52314ef899c6b9c35c4972e4af43dba98ef0ffd3b28"
     },
     {
       "index": 8,
-      "name": "omarchy-ps4-rootfs.tar.xz.part-08",
-      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-08",
+      "name": "omarchy-ps4-rootfs.tar.xz.part-008",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-008",
+      "offset": 33554432,
+      "size": 4194304,
+      "sha256": "936e70605abe5f9c8de6a323b8406a45fdbf8915f81e9fed3a4b760702265035"
+    },
+    {
+      "index": 9,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-009",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-009",
+      "offset": 37748736,
+      "size": 4194304,
+      "sha256": "67e678a496fe6bebb29b56484d6902b4e7235b268d15ba5a2559530ad7d33f25"
+    },
+    {
+      "index": 10,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-010",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-010",
+      "offset": 41943040,
+      "size": 4194304,
+      "sha256": "e78afd4e5e6adc8f0ae8558cb7377f93893e8d1128ed0e6fea1c17879f15522a"
+    },
+    {
+      "index": 11,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-011",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-011",
+      "offset": 46137344,
+      "size": 4194304,
+      "sha256": "3aa65f57544c714c9495b8581e9b52addac2ae7220f8f14381faa0393d8ea3b8"
+    },
+    {
+      "index": 12,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-012",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-012",
+      "offset": 50331648,
+      "size": 4194304,
+      "sha256": "4b2cedfd9481cd8a0fefa03081f3f822ce09171a6598c05885ad9fbba72103dc"
+    },
+    {
+      "index": 13,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-013",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-013",
+      "offset": 54525952,
+      "size": 4194304,
+      "sha256": "2ec142e8dcfc6e0165cef983af86760da69f1820fe3baaf8f46a0cd1b26a41a2"
+    },
+    {
+      "index": 14,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-014",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-014",
+      "offset": 58720256,
+      "size": 4194304,
+      "sha256": "8934707c7aa7f8a5a74eccd8df2401669bdeb5548fbd9085ce9fe32763e8a2b8"
+    },
+    {
+      "index": 15,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-015",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-015",
+      "offset": 62914560,
+      "size": 4194304,
+      "sha256": "e1b25f92390efa72dc03056aae33a805047b8ebd2ad6af583af8060d5ddd0c47"
+    },
+    {
+      "index": 16,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-016",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-016",
+      "offset": 67108864,
+      "size": 4194304,
+      "sha256": "2cce4bd315abd5f99b8a499b415bab3d8fb3e833f2f432eb82e221d8c03b1736"
+    },
+    {
+      "index": 17,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-017",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-017",
+      "offset": 71303168,
+      "size": 4194304,
+      "sha256": "17d862a09908ade0b5afad174f7b56f12fb40b270d5407b04436ed470f5c39af"
+    },
+    {
+      "index": 18,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-018",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-018",
+      "offset": 75497472,
+      "size": 4194304,
+      "sha256": "e82771a7d84c59f99c482fcc83d6b3f3b1057e7287932de05075c3677f09a9af"
+    },
+    {
+      "index": 19,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-019",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-019",
+      "offset": 79691776,
+      "size": 4194304,
+      "sha256": "97a643ca7ede4d4fc7e240dc23c8e1c26769b40ac441ec9c99fb5799c7ae0ab7"
+    },
+    {
+      "index": 20,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-020",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-020",
+      "offset": 83886080,
+      "size": 4194304,
+      "sha256": "7dde581dbbbe1a87cdf2e64d515d018185c3ed87aca8c50c36d8af6ff08b3373"
+    },
+    {
+      "index": 21,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-021",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-021",
+      "offset": 88080384,
+      "size": 4194304,
+      "sha256": "7e5b91d444651ca7c6ead97a80b81c469a8f3b13c3d2643dae13800f3ac451b6"
+    },
+    {
+      "index": 22,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-022",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-022",
+      "offset": 92274688,
+      "size": 4194304,
+      "sha256": "fcc9383755c45459b778e67e41744266b24931163824942ebf066637c4bc78fc"
+    },
+    {
+      "index": 23,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-023",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-023",
+      "offset": 96468992,
+      "size": 4194304,
+      "sha256": "428c9c6b54b3c4bb9cd1e7a155169309f7fe0bf9dadc1adbd82cad73520b17ff"
+    },
+    {
+      "index": 24,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-024",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-024",
+      "offset": 100663296,
+      "size": 4194304,
+      "sha256": "ad4762c02385c08375370b920f407b592a9ccbf1952a2085db523cd1f1aeafe3"
+    },
+    {
+      "index": 25,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-025",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-025",
+      "offset": 104857600,
+      "size": 4194304,
+      "sha256": "11df3302646faec70ba83da364e35882e655490fb8c4ad62b1d20fb4c5717d34"
+    },
+    {
+      "index": 26,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-026",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-026",
+      "offset": 109051904,
+      "size": 4194304,
+      "sha256": "2f372794c97ad4ad2ac421e1f0cedc19c70e50a2f3a376e6b2cc600c7a55f83a"
+    },
+    {
+      "index": 27,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-027",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-027",
+      "offset": 113246208,
+      "size": 4194304,
+      "sha256": "bcf97f1496b8d274f41177743bdb32a9eac8a48470b357063ca96d5efa6a17e8"
+    },
+    {
+      "index": 28,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-028",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-028",
+      "offset": 117440512,
+      "size": 4194304,
+      "sha256": "c31be643c080da4c3ba13795336f56fbb3ef9b72841162533610467d28f5e94e"
+    },
+    {
+      "index": 29,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-029",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-029",
+      "offset": 121634816,
+      "size": 4194304,
+      "sha256": "0a85cb2eef2c8d2d869d7e8f3ab1c68c966026aa7988db4a2c11c255ce4a9ef7"
+    },
+    {
+      "index": 30,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-030",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-030",
+      "offset": 125829120,
+      "size": 4194304,
+      "sha256": "9efa63527d3f2283134472f8571b12a6393b766d227d1702b01ab36ca9da6773"
+    },
+    {
+      "index": 31,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-031",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-031",
+      "offset": 130023424,
+      "size": 4194304,
+      "sha256": "350f5ae4f42f0b396092ae1f140ce0b2c6d002d2343095379256019f7b04f6d9"
+    },
+    {
+      "index": 32,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-032",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-032",
+      "offset": 134217728,
+      "size": 4194304,
+      "sha256": "e81336bb1b7dcdea09d0fd97973a1ea2bb5cb821012f14644e664fcf014b6d74"
+    },
+    {
+      "index": 33,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-033",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-033",
+      "offset": 138412032,
+      "size": 4194304,
+      "sha256": "2094d473827c3c018f2f63ac99cb3b2439d15eb98d647d86f95f64b91438b4b6"
+    },
+    {
+      "index": 34,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-034",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-034",
+      "offset": 142606336,
+      "size": 4194304,
+      "sha256": "52fefd2d3105877efcd16ec2dabc425f402229bf62334213c4c5e9524af42502"
+    },
+    {
+      "index": 35,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-035",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-035",
+      "offset": 146800640,
+      "size": 4194304,
+      "sha256": "7d3090063b448aacc4e2066a91f122976536803a59c919dc7d969e8890afdedb"
+    },
+    {
+      "index": 36,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-036",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-036",
+      "offset": 150994944,
+      "size": 4194304,
+      "sha256": "905e1f6ad914ed1ea9474f3b417f0ce27e3ecfb06c541a5642a0a4373b4129b8"
+    },
+    {
+      "index": 37,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-037",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-037",
+      "offset": 155189248,
+      "size": 4194304,
+      "sha256": "fbdd920f798509b2747c0351cbc6c3f058ef2c25054a2d248304b12d317e4968"
+    },
+    {
+      "index": 38,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-038",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-038",
+      "offset": 159383552,
+      "size": 4194304,
+      "sha256": "d88f0bf6852c0c62bc2304f164245116edf4c50e506871b6d28f5e3275c11b78"
+    },
+    {
+      "index": 39,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-039",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-039",
+      "offset": 163577856,
+      "size": 4194304,
+      "sha256": "be1f171aeb7acd4eb9f6ea5b63247889e62ece0bb6dcd2705ac949d94b148eae"
+    },
+    {
+      "index": 40,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-040",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-040",
+      "offset": 167772160,
+      "size": 4194304,
+      "sha256": "6b4d73b79965b5c71a1908a4848a3dea4aec36b79051bd92a4013883d168332e"
+    },
+    {
+      "index": 41,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-041",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-041",
+      "offset": 171966464,
+      "size": 4194304,
+      "sha256": "5738bc69e26a79f5baa50a456b2eb75f75da281e48d8bb77866569f5412b381a"
+    },
+    {
+      "index": 42,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-042",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-042",
+      "offset": 176160768,
+      "size": 4194304,
+      "sha256": "d4d8d57eeea8e80f0b3fa273e6233fed69c94f831b99649e986814c8dea98328"
+    },
+    {
+      "index": 43,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-043",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-043",
+      "offset": 180355072,
+      "size": 4194304,
+      "sha256": "c174f4fe4415b8b83a9a5ab0f0767ebda9bfdb654234b63fe810d107cdb76ab1"
+    },
+    {
+      "index": 44,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-044",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-044",
+      "offset": 184549376,
+      "size": 4194304,
+      "sha256": "3236666417f45346b093b1547d5c8736c100bf1508926b1cf8d7925fb6a724e9"
+    },
+    {
+      "index": 45,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-045",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-045",
+      "offset": 188743680,
+      "size": 4194304,
+      "sha256": "305b6eb78c3f0f56741ba7b29ac5cca524b986999b87f6069f44d227eefaed26"
+    },
+    {
+      "index": 46,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-046",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-046",
+      "offset": 192937984,
+      "size": 4194304,
+      "sha256": "5df2fc71b1a1ca187a0a4868eb12f8a3a7d12ee5c888f0179028e71bf7a58e1e"
+    },
+    {
+      "index": 47,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-047",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-047",
+      "offset": 197132288,
+      "size": 4194304,
+      "sha256": "75ed3b26772a39494d0aeefb9fb84c60fc882f8d58a9ecfbea691bc070497471"
+    },
+    {
+      "index": 48,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-048",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-048",
+      "offset": 201326592,
+      "size": 4194304,
+      "sha256": "281fa404cacf9b7495783c94455bd799a56929e77a73001e60dafd105bc21986"
+    },
+    {
+      "index": 49,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-049",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-049",
+      "offset": 205520896,
+      "size": 4194304,
+      "sha256": "dd2ed702cb2d6b5ba510585eba6e99ea92a05aeada2a64d50471221e46d78e44"
+    },
+    {
+      "index": 50,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-050",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-050",
+      "offset": 209715200,
+      "size": 4194304,
+      "sha256": "4a540d3e95c9421b2827152b14d37e8d94c4a71300f843eb5483b113fc0b64f0"
+    },
+    {
+      "index": 51,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-051",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-051",
+      "offset": 213909504,
+      "size": 4194304,
+      "sha256": "990d3a4795c61bfeb4c70fc08a493803ef42e2a82134a8238a089b141ec35bb5"
+    },
+    {
+      "index": 52,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-052",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-052",
+      "offset": 218103808,
+      "size": 4194304,
+      "sha256": "92b165ca6bc320bab69f2a4c2e93a0630d2a18be66f0a335bf20410e28129f2d"
+    },
+    {
+      "index": 53,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-053",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-053",
+      "offset": 222298112,
+      "size": 4194304,
+      "sha256": "436aaa81fedb9560be0da0ec481532bd893c33c0e6f50ab69796d774980479c9"
+    },
+    {
+      "index": 54,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-054",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-054",
+      "offset": 226492416,
+      "size": 4194304,
+      "sha256": "3ff70c43af104b9aa3c31a82e65e15ad9ff03077efb84719c099a1bd6d0eb4d1"
+    },
+    {
+      "index": 55,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-055",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-055",
+      "offset": 230686720,
+      "size": 4194304,
+      "sha256": "ba2444204d54fd6f502d1a064b61b53044f24f24ebb2c51e860382ad9ef19d03"
+    },
+    {
+      "index": 56,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-056",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-056",
+      "offset": 234881024,
+      "size": 4194304,
+      "sha256": "2cfc4bf15d28dd4430b15f892747e074fff54f932933c265c30e048f3b18b592"
+    },
+    {
+      "index": 57,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-057",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-057",
+      "offset": 239075328,
+      "size": 4194304,
+      "sha256": "a0641260586cc8737b64ca470d690da2a837e60957df13429a59eea2481651c2"
+    },
+    {
+      "index": 58,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-058",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-058",
+      "offset": 243269632,
+      "size": 4194304,
+      "sha256": "33aa62745c3c257151664b4c8421bfb5668bfdcfec5cb3f8db7ae8b76462eeeb"
+    },
+    {
+      "index": 59,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-059",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-059",
+      "offset": 247463936,
+      "size": 4194304,
+      "sha256": "81f3558d29a747bec4165328486bd8a81eff067ca8a3b7fecfa9fff8edd4e9de"
+    },
+    {
+      "index": 60,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-060",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-060",
+      "offset": 251658240,
+      "size": 4194304,
+      "sha256": "a67ec8101bcf257161d219d9dfe5fcd3634acd929519e57e263e293651903582"
+    },
+    {
+      "index": 61,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-061",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-061",
+      "offset": 255852544,
+      "size": 4194304,
+      "sha256": "0bdd9ed7db75f00e0aeae738b4accdfdb6d452ce211abb82c13bb004b429493c"
+    },
+    {
+      "index": 62,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-062",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-062",
+      "offset": 260046848,
+      "size": 4194304,
+      "sha256": "45387f56d37056481f957cc21b38c717c29f034475d1fe477bb736ca0ee69bb1"
+    },
+    {
+      "index": 63,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-063",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-063",
+      "offset": 264241152,
+      "size": 4194304,
+      "sha256": "98cb9fcc7018ad96baf45b910cfa2a0ec3f1964a723513d16ac69d948ba9f54e"
+    },
+    {
+      "index": 64,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-064",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-064",
+      "offset": 268435456,
+      "size": 4194304,
+      "sha256": "4ead28f357bfb98d088cf385b61c04bb57dc00aa2fd2706e93c8b4a733030113"
+    },
+    {
+      "index": 65,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-065",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-065",
+      "offset": 272629760,
+      "size": 4194304,
+      "sha256": "3fb226cd97acce972c0eedae9fd7eaeacfd649466178faeb46ecfaf2210edca2"
+    },
+    {
+      "index": 66,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-066",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-066",
+      "offset": 276824064,
+      "size": 4194304,
+      "sha256": "b4b7ca28b31503fcbff2945f662cabd58198fe11e1195f725592056cded8e637"
+    },
+    {
+      "index": 67,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-067",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-067",
+      "offset": 281018368,
+      "size": 4194304,
+      "sha256": "04a91460745027c6c65c57454a9170130e73c3b7c73c046a6f0c715e0d63e3ef"
+    },
+    {
+      "index": 68,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-068",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-068",
+      "offset": 285212672,
+      "size": 4194304,
+      "sha256": "80555628a4fac04a6aa730c413db5eed715abe953cd8caec07aa57635cbed46c"
+    },
+    {
+      "index": 69,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-069",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-069",
+      "offset": 289406976,
+      "size": 4194304,
+      "sha256": "e214b985f6bd3e7afd294ae6da26277360d3dfcca4c6df70a3aebd4070d66ba5"
+    },
+    {
+      "index": 70,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-070",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-070",
+      "offset": 293601280,
+      "size": 4194304,
+      "sha256": "e16f38797f64719e927614c0b2ed585cdefa9165ffa43269490011dc17546022"
+    },
+    {
+      "index": 71,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-071",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-071",
+      "offset": 297795584,
+      "size": 4194304,
+      "sha256": "628f204748706a3dbb4bf3ad64dc32e84afe52c324c2eeac4ef062b5b946b91d"
+    },
+    {
+      "index": 72,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-072",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-072",
+      "offset": 301989888,
+      "size": 4194304,
+      "sha256": "63b615af312c4d254604f26e3498a396f853c9b6bcec1d84db7ce3365d298245"
+    },
+    {
+      "index": 73,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-073",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-073",
+      "offset": 306184192,
+      "size": 4194304,
+      "sha256": "84eafd53bd2ac02ce0197e195115423b304b6ffcaed92a6e0a9a57951cf029d2"
+    },
+    {
+      "index": 74,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-074",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-074",
+      "offset": 310378496,
+      "size": 4194304,
+      "sha256": "33ac719fe102291a7a25e4f561f44db2c6848a7c3acaedf146390a025cde02e7"
+    },
+    {
+      "index": 75,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-075",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-075",
+      "offset": 314572800,
+      "size": 4194304,
+      "sha256": "85f670ae6fa62f816b5bbebd23c217333061245b427efc602e19f9f41af5ba0b"
+    },
+    {
+      "index": 76,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-076",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-076",
+      "offset": 318767104,
+      "size": 4194304,
+      "sha256": "cf610ba3c1e425cc033805bfdf4fe534cb152921cb4cdfe708cf2c3eef0a791d"
+    },
+    {
+      "index": 77,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-077",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-077",
+      "offset": 322961408,
+      "size": 4194304,
+      "sha256": "41c17305564e04ae70c9c02585df14f80f64eb2f13dd00b848a2d87a69b5a469"
+    },
+    {
+      "index": 78,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-078",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-078",
+      "offset": 327155712,
+      "size": 4194304,
+      "sha256": "8275d481d27e7b8a81f863a3fd77a0979779bdc0be7fe24d67138b96809910de"
+    },
+    {
+      "index": 79,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-079",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-079",
+      "offset": 331350016,
+      "size": 4194304,
+      "sha256": "2f747991d0fb249da49f317e84ed0f4c98844be584e8f65aed991142eb178d99"
+    },
+    {
+      "index": 80,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-080",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-080",
+      "offset": 335544320,
+      "size": 4194304,
+      "sha256": "6bed1e5e83ecb6a7f0fd674143a0d01e986d0ad3a4d89c381a1a9ebe8ec94b1c"
+    },
+    {
+      "index": 81,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-081",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-081",
+      "offset": 339738624,
+      "size": 4194304,
+      "sha256": "57079697c24b65f46cd0bba0d3cdf90334036097fa27f005e479eff58d65dcf3"
+    },
+    {
+      "index": 82,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-082",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-082",
+      "offset": 343932928,
+      "size": 4194304,
+      "sha256": "f366407fa60ce527bb985ef49ebb9f6e2cd241030d7c2758d62e4e9782ba128c"
+    },
+    {
+      "index": 83,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-083",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-083",
+      "offset": 348127232,
+      "size": 4194304,
+      "sha256": "0648a2b98f2dadedd20b4c003172280b2d06bc120bcdd5f48fdfe628a8b98b14"
+    },
+    {
+      "index": 84,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-084",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-084",
+      "offset": 352321536,
+      "size": 4194304,
+      "sha256": "ca1eed4268cf032c5f696e2a3c2302b54a6e84e5b27facfca39265ac68994cdd"
+    },
+    {
+      "index": 85,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-085",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-085",
+      "offset": 356515840,
+      "size": 4194304,
+      "sha256": "1788c12acbf931fa1f34cd1d36e932fe6242af9ea35e62b77b6acb43dfa1c52b"
+    },
+    {
+      "index": 86,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-086",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-086",
+      "offset": 360710144,
+      "size": 4194304,
+      "sha256": "78212e262a8d48fc8279ab93d43abe84afddf7dd97681f9dc97d11e845da286c"
+    },
+    {
+      "index": 87,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-087",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-087",
+      "offset": 364904448,
+      "size": 4194304,
+      "sha256": "073b1e6340596c8baa1a2b22dbdd231debf85bbefdf97e22699236cba4121d88"
+    },
+    {
+      "index": 88,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-088",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-088",
+      "offset": 369098752,
+      "size": 4194304,
+      "sha256": "345a0f9ff976c62abf0d4cdf4f2c55bf55bce9ee1081195eec71de4e89e91659"
+    },
+    {
+      "index": 89,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-089",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-089",
+      "offset": 373293056,
+      "size": 4194304,
+      "sha256": "1c76198a62a9f1bf7fa2a7b71da88b3dc0b6770302bdfca945b547bb692d9c25"
+    },
+    {
+      "index": 90,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-090",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-090",
+      "offset": 377487360,
+      "size": 4194304,
+      "sha256": "233f9aa69c06125e01d83ec6d97a4a8993d401932f6bd53e0446db674ed8ff7d"
+    },
+    {
+      "index": 91,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-091",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-091",
+      "offset": 381681664,
+      "size": 4194304,
+      "sha256": "9d2dfe6159172d3627f3525bd75cd41f9377899de681033ea6b6b9b1a23f2cd4"
+    },
+    {
+      "index": 92,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-092",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-092",
+      "offset": 385875968,
+      "size": 4194304,
+      "sha256": "ee608328363b1ac973261349212e30276b7c6cb562cfe35d8c815ace47a58494"
+    },
+    {
+      "index": 93,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-093",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-093",
+      "offset": 390070272,
+      "size": 4194304,
+      "sha256": "1454a9aff26bf417332a586db8643d0d35c2407cd0fb5018818d5a5c7854a44c"
+    },
+    {
+      "index": 94,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-094",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-094",
+      "offset": 394264576,
+      "size": 4194304,
+      "sha256": "f116bb61aa58719830dfb73c7752bd3b4387ba50fe935ae83f1b3aea67c09483"
+    },
+    {
+      "index": 95,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-095",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-095",
+      "offset": 398458880,
+      "size": 4194304,
+      "sha256": "544e9135a1c4a4ddb238e07dd5621abc354ca9c5736adcef3f6f1aea20468a03"
+    },
+    {
+      "index": 96,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-096",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-096",
+      "offset": 402653184,
+      "size": 4194304,
+      "sha256": "a2721af6956544073f7c6da635a8260f7a56d792dab0b7ec014f65b55c651692"
+    },
+    {
+      "index": 97,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-097",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-097",
+      "offset": 406847488,
+      "size": 4194304,
+      "sha256": "b338c174c5580cd7d4d94a3b98b01bc364b4ff62026a89a4d38f59bb15c45dff"
+    },
+    {
+      "index": 98,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-098",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-098",
+      "offset": 411041792,
+      "size": 4194304,
+      "sha256": "f117dde9f025fbe16fef0461ec07e82a2d8d45944d7185263804ecd9800b8217"
+    },
+    {
+      "index": 99,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-099",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-099",
+      "offset": 415236096,
+      "size": 4194304,
+      "sha256": "fb5bcd8bbd2c08c7d0a7eb93130f0b1c3caa9b8ef3fecd9895582f797a205f46"
+    },
+    {
+      "index": 100,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-100",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-100",
+      "offset": 419430400,
+      "size": 4194304,
+      "sha256": "bd73208a634615bfc3b426a09d3ee641a042d7e2f248b55b6ec8241f971ea693"
+    },
+    {
+      "index": 101,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-101",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-101",
+      "offset": 423624704,
+      "size": 4194304,
+      "sha256": "2a7c6fe035e2a0bcea15de3a03f95b431dded768d026ecdab7221a5d4852deca"
+    },
+    {
+      "index": 102,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-102",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-102",
+      "offset": 427819008,
+      "size": 4194304,
+      "sha256": "9d9d7db12da29b9b93f5686e3765f565c7a24688f09efafa2d5d7d99251ad940"
+    },
+    {
+      "index": 103,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-103",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-103",
+      "offset": 432013312,
+      "size": 4194304,
+      "sha256": "39dda4c75a6048c820424925b6e458e75cb5de1535bf9269b54135e238beae21"
+    },
+    {
+      "index": 104,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-104",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-104",
+      "offset": 436207616,
+      "size": 4194304,
+      "sha256": "0508eaaddc1e75cad4bb2c704c6722e69efe18b8fe55eb757cbf7d7e639b0808"
+    },
+    {
+      "index": 105,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-105",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-105",
+      "offset": 440401920,
+      "size": 4194304,
+      "sha256": "efb3cb7747036508d218781883beaaa40c67430e2d66d1aab986d3667e081a1b"
+    },
+    {
+      "index": 106,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-106",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-106",
+      "offset": 444596224,
+      "size": 4194304,
+      "sha256": "242de53af8eff66fdeedd89fbd1a7974256e98d4e240aa66e415324c1c9339f4"
+    },
+    {
+      "index": 107,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-107",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-107",
+      "offset": 448790528,
+      "size": 4194304,
+      "sha256": "b409a0748c733f7db164e7b4204653bada6a817e17653526d4ee8556b158a087"
+    },
+    {
+      "index": 108,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-108",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-108",
+      "offset": 452984832,
+      "size": 4194304,
+      "sha256": "39599aefd29e31cfbf06b313b0c2213ddffefe90021e23d7b00e110a3d61e096"
+    },
+    {
+      "index": 109,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-109",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-109",
+      "offset": 457179136,
+      "size": 4194304,
+      "sha256": "f76ebbf88446806fc91c24f0cea21668ce73bcf2e113801d0c7a5660fffaaff2"
+    },
+    {
+      "index": 110,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-110",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-110",
+      "offset": 461373440,
+      "size": 4194304,
+      "sha256": "d0d758df62c6054e5be886832e942e5ce9c00895af4ada68690ff5ca510e50a4"
+    },
+    {
+      "index": 111,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-111",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-111",
+      "offset": 465567744,
+      "size": 4194304,
+      "sha256": "7f3bd13167e1cb95de8f82cc794d82b0d24fcef1de2c40cd8513aab556d3b3c0"
+    },
+    {
+      "index": 112,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-112",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-112",
+      "offset": 469762048,
+      "size": 4194304,
+      "sha256": "a32a8feba7071c4a5b3abed8b38ecf50b477037308d342c85b7eae028723334d"
+    },
+    {
+      "index": 113,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-113",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-113",
+      "offset": 473956352,
+      "size": 4194304,
+      "sha256": "014a0388273913d9464e45adae4618b6c36e5a3c3c6702c7f4030cf094293767"
+    },
+    {
+      "index": 114,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-114",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-114",
+      "offset": 478150656,
+      "size": 4194304,
+      "sha256": "d758d3640d02599788fb475453406bec916af9a634f829762f22860623e20998"
+    },
+    {
+      "index": 115,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-115",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-115",
+      "offset": 482344960,
+      "size": 4194304,
+      "sha256": "9c3293ce5d535eb691506a5a7c935d33ffb362ec6ac9cc81f202d61cc471eee9"
+    },
+    {
+      "index": 116,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-116",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-116",
+      "offset": 486539264,
+      "size": 4194304,
+      "sha256": "448acd227318e2cc33666adea93906b29590366c65c6073bbca09e251f25ddc0"
+    },
+    {
+      "index": 117,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-117",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-117",
+      "offset": 490733568,
+      "size": 4194304,
+      "sha256": "a1e5aefe2240db77ddec1b4c7e8947f890996f44f3f0bb1332b9449e86ade097"
+    },
+    {
+      "index": 118,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-118",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-118",
+      "offset": 494927872,
+      "size": 4194304,
+      "sha256": "f525a08b6fdcc108d78f52b8c67593daef7780a9553536f5a517e8b0ce5e1b9b"
+    },
+    {
+      "index": 119,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-119",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-119",
+      "offset": 499122176,
+      "size": 4194304,
+      "sha256": "10cdcda2b815f81a94fb3b06fb218b4587db639538318d877a048fe796a8c01d"
+    },
+    {
+      "index": 120,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-120",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-120",
+      "offset": 503316480,
+      "size": 4194304,
+      "sha256": "154f724b3651081f91c99e2e5efe2e1237bf2abd2aebdf131d06154b7e840b97"
+    },
+    {
+      "index": 121,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-121",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-121",
+      "offset": 507510784,
+      "size": 4194304,
+      "sha256": "bad4e9748c3bf14b4b327783df48f337dd9e0fd02b196b4f3309bad0664f2e5d"
+    },
+    {
+      "index": 122,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-122",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-122",
+      "offset": 511705088,
+      "size": 4194304,
+      "sha256": "cf24b0ff9c562474dcf5485412ba1e147c27e2b36f3e1022e607cf47ccb4688d"
+    },
+    {
+      "index": 123,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-123",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-123",
+      "offset": 515899392,
+      "size": 4194304,
+      "sha256": "810de36801f084243cbdd20b1be206de30c5422f9d4e20571f941eac17eb95e5"
+    },
+    {
+      "index": 124,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-124",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-124",
+      "offset": 520093696,
+      "size": 4194304,
+      "sha256": "cd6e8b6b2288133f1d58e5bf57818f0f767e1040662df6a5b635a46df7fce9ef"
+    },
+    {
+      "index": 125,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-125",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-125",
+      "offset": 524288000,
+      "size": 4194304,
+      "sha256": "d2090e3bf63e5ee477a3fa46c0fd89f9222f9e8d987b0a1323e70561ad932381"
+    },
+    {
+      "index": 126,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-126",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-126",
+      "offset": 528482304,
+      "size": 4194304,
+      "sha256": "12e8d2af6a144e7b8c30fcc76141b4fafb26e8948972a0beb240515f69175d7c"
+    },
+    {
+      "index": 127,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-127",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-127",
+      "offset": 532676608,
+      "size": 4194304,
+      "sha256": "50004a0f9475aa6dd7ef93422b8b017c7a9ba645e3f61fa9512eee1cf9377726"
+    },
+    {
+      "index": 128,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-128",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-128",
       "offset": 536870912,
-      "size": 65844640,
-      "sha256": "5843644b84c95770c93d85245ac0e2a1777ab8036553d5094edac76e49bcb89e"
+      "size": 4194304,
+      "sha256": "0075868d961f04c0f07f5b2d520e1154afbfc465f65681f42eefb0231da3d185"
+    },
+    {
+      "index": 129,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-129",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-129",
+      "offset": 541065216,
+      "size": 4194304,
+      "sha256": "220bc4d966526610c1eb036eee1061fd67771d37dd5eedee358d13300fdf582e"
+    },
+    {
+      "index": 130,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-130",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-130",
+      "offset": 545259520,
+      "size": 4194304,
+      "sha256": "1f9ff61a2af051dfd52c22d78cf3659e1322fd411183ec5281fdaf62dc3abe13"
+    },
+    {
+      "index": 131,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-131",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-131",
+      "offset": 549453824,
+      "size": 4194304,
+      "sha256": "a0a2551d991e2bc4ce514c8a854e102a600e624f10f6d92c92bc4b7e3aa77fc6"
+    },
+    {
+      "index": 132,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-132",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-132",
+      "offset": 553648128,
+      "size": 4194304,
+      "sha256": "a64503ee54aeee96c3c72edc704c343cf85e413c075c12ed57b73a88e02b5eef"
+    },
+    {
+      "index": 133,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-133",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-133",
+      "offset": 557842432,
+      "size": 4194304,
+      "sha256": "98f362ec2afcc8230fda11405033212327ba01a061ed93bbfa3622a157fa752a"
+    },
+    {
+      "index": 134,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-134",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-134",
+      "offset": 562036736,
+      "size": 4194304,
+      "sha256": "62461865e64b6b5002d0e590cb74f36d8701f7b3c8cc9f7f0617b508cdd31b5f"
+    },
+    {
+      "index": 135,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-135",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-135",
+      "offset": 566231040,
+      "size": 4194304,
+      "sha256": "b17214195507f91355c3c499ba5a3902cfdd209e7233f5dae2bfd9121b9659dc"
+    },
+    {
+      "index": 136,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-136",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-136",
+      "offset": 570425344,
+      "size": 4194304,
+      "sha256": "c81349dbfed9e7c42763e173b6e614d00f8c8657ab84e9fc8c5e776b97c9e403"
+    },
+    {
+      "index": 137,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-137",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-137",
+      "offset": 574619648,
+      "size": 4194304,
+      "sha256": "4b9c552738b2d77d00e9ec12762618db4751c634276a233f8ba2f03c33a94cd3"
+    },
+    {
+      "index": 138,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-138",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-138",
+      "offset": 578813952,
+      "size": 4194304,
+      "sha256": "3c1484c150c2331161d9e1acf8a4ca1185e418aaab492422fca58555c41018a4"
+    },
+    {
+      "index": 139,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-139",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-139",
+      "offset": 583008256,
+      "size": 4194304,
+      "sha256": "94182ab371e020efb3fb1a53c463991f2ca5c89e579da3f92165a045f1f80ffa"
+    },
+    {
+      "index": 140,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-140",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-140",
+      "offset": 587202560,
+      "size": 4194304,
+      "sha256": "3dee47be0c3ed11a64fa78106d293584e6c320ecf1432d14cc3b9e7f09fc3318"
+    },
+    {
+      "index": 141,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-141",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-141",
+      "offset": 591396864,
+      "size": 4194304,
+      "sha256": "55e98354178143f88664dfb31b04c40b4f7937464f281d35c653a061d501fb41"
+    },
+    {
+      "index": 142,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-142",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-142",
+      "offset": 595591168,
+      "size": 4194304,
+      "sha256": "4b971228354f000458c51e1cdad743f1dff0df7a4e10bcb46652bbbf39c0bb2b"
+    },
+    {
+      "index": 143,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-143",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-143",
+      "offset": 599785472,
+      "size": 2930080,
+      "sha256": "96839614d6b12cf53b4ebcd2f6c529f7d703937c9d2943c18a3c5da8fafa4ea7"
     }
   ],
   "release_tag": "rootfs-2026-12-15.1",
   "release_asset": "https://github.com/girnarholdings/OmaPS4-mirror/releases/download/rootfs-2026-12-15.1/omarchy-ps4-rootfs.tar.xz",
   "rollback_release": "https://github.com/girnarholdings/OmaPS4-mirror/releases/tag/rootfs-2026-12-15",
-  "description": "OmaPS4 v3.1 rootfs (2026-12-15.1): asm/PGO-ready btver2-optimized Rust userspace (shell/input/status/remote/tube/warm-cache), OmaPS4 branding/icons, fixed greetd/input, zram/tuning."
+  "description": "OmaPS4 v3.1 rootfs (2026-12-15.1): asm/PGO-ready btver2-optimized Rust userspace (shell/input/status/remote/tube/warm-cache), OmaPS4 branding/icons, fixed greetd/input, zram/tuning.",
+  "note": "Rootfs parts are 4 MiB (was 64 MiB) so the PS4 WebKit browser never has to allocate a 64 MiB arraybuffer while streaming; archive SHA-256/size unchanged."
 }
