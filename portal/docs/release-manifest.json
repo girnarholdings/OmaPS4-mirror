@@ -1,0 +1,96 @@
+{
+  "version": "v3-2026-12-15",
+  "build_id": "omaps4-v3-2026-12-15",
+  "built_at": "2026-12-15T05:22:00Z",
+  "source_commit": "cb7a370+v3-wt-65c66777",
+  "source_tree_sha256": "65c6677798d70d874d16c238f2f30fd058fb97b48aa951e356f040327d7f3cbc",
+  "archive": {
+    "file": "omarchy-ps4-rootfs.tar.xz",
+    "size": 602258820,
+    "sha256": "cf5927662512128a643efaa0e2e537b5051d71cd7d0b609dcd5ebe14a6c678a0",
+    "xz_ok": true
+  },
+  "parts": [
+    {
+      "index": 0,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-00",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-00",
+      "offset": 0,
+      "size": 67108864,
+      "sha256": "e13be1f078fc9000e1d077b997bcf40bfc66d4ec10c476092fd5f53ddbfd7a32"
+    },
+    {
+      "index": 1,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-01",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-01",
+      "offset": 67108864,
+      "size": 67108864,
+      "sha256": "317516d91824664ea605d435dc116e9f00601afccdea53c28f7bd84438f2053d"
+    },
+    {
+      "index": 2,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-02",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-02",
+      "offset": 134217728,
+      "size": 67108864,
+      "sha256": "b611e4b02ccf675194c38a833a17a3082255cbd1aaeb303b859fd123cb6f76a4"
+    },
+    {
+      "index": 3,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-03",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-03",
+      "offset": 201326592,
+      "size": 67108864,
+      "sha256": "f2742d275d22e5b3ae651973a84114ff010e23abad704265ec66676511c5e2c7"
+    },
+    {
+      "index": 4,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-04",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-04",
+      "offset": 268435456,
+      "size": 67108864,
+      "sha256": "00669430618c0170b1f41ba2e645a5d71a87eb7e7aefffecfea9a70cfb6885e3"
+    },
+    {
+      "index": 5,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-05",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-05",
+      "offset": 335544320,
+      "size": 67108864,
+      "sha256": "7b7c53f54865909942b42d1fa4de49371791a3f9c22d2eabac92778da0b1c055"
+    },
+    {
+      "index": 6,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-06",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-06",
+      "offset": 402653184,
+      "size": 67108864,
+      "sha256": "87f61bd1078f2a55904aae7b6e99de7e65cf27346c68d88fcf0401862b23b6ed"
+    },
+    {
+      "index": 7,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-07",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-07",
+      "offset": 469762048,
+      "size": 67108864,
+      "sha256": "4ab479fca200649ec61f417f7b737c95b4feed21002a6feb18835fdbf92d2522"
+    },
+    {
+      "index": 8,
+      "name": "omarchy-ps4-rootfs.tar.xz.part-08",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-08",
+      "offset": 536870912,
+      "size": 65387908,
+      "sha256": "4fb339e66ed111b7bcccba18b2cc35daadcabfe3365e5b4351e03118abf98f26"
+    }
+  ],
+  "binaries": {
+    "girnar-input": "e72d525c785ea3b7dfcb0683bc4fd28a570f542eb48bcd3f51354a5e43aedb21",
+    "girnar-status": "1be84cd4b2ce47301d4785f12793461f2404ab55cfc269215970af3121db81cb",
+    "girnar-shell": "e82d6c95976efd45d0a76bcc4b35d6bbe5afb69294245949af8c1f730a60a7cf",
+    "girnar-remote": "b80c8546a7ef0c05f80457d1e733dbeff671099654bbe09e36f74a14e55cd436",
+    "girnar-tube": "5714589dc0e689fbd33cb6b4897c357cfaeeefb85d69ef60b674baeddf92b691",
+    "girnar-warm-cache": "8228fec353d69eb6cb782d001e324ca942537d6236f1f5fb792c7f0e11c4a688",
+    "girnar-airplay-recv": "101ce30e4c11a1e2a648ce7943bfc860bb95923f817806c8c627b95503a07080"
+  }
+}

@@ -34,3 +34,12 @@ For a manual single-file download, use the [rootfs-2026-12-15 release](https://g
 OmaPS4-authored code and artwork are MIT-licensed. The root filesystem is built from Arch Linux and Omarchy packages; those components retain their own licenses and copyrights. See `THIRD_PARTY_NOTICES.md` for the OmaPS4 license/credit table. The archive contains the corresponding package metadata and license files where upstream packages provide them.
 
 This repository is an artifact mirror, not a copy of the OmaPS4 application source.
+
+## OmaPS4 portal (no Actions needed)
+
+The current OmaPS4 Wobkot one-click portal is served straight from this public repo by jsDelivr:
+
+- https://cdn.jsdelivr.net/gh/girnarholdings/OmaPS4-mirror@main/portal/index.html
+
+The portal itself is in `portal/` here; it is a static site (no build), and it reads the verified rootfs mirror from `rootfs/` in this same repo. No GitHub Actions workflow is used for the mirror or the portal.
+

@@ -1,0 +1,135 @@
+{
+  "schema": "omaps4-portal-manifest/1",
+  "id": "omaps4-v3-demo",
+  "release": "OmaPS4 v3 portal demo manifest",
+  "updated": "2026-12-15",
+  "demo": true,
+  "target": {
+    "console": "PS4 fat CUH-1216A",
+    "soc": "Baikal",
+    "firmware": "14.02",
+    "firmwareHex": "1402",
+    "exploitChain": "WOBKOT_AFTERGLOW",
+    "chainId": 11,
+    "chainLabel": "Wobkot Afterglow"
+  },
+  "handoff": {
+    "mode": "bin",
+    "payloadPath": "tests/fixtures/demo-handoff.bin",
+    "label": "Demo handoff payload (not a real PS4 binary)",
+    "size": 50,
+    "sha256": "d1d096b4d4c80e46968964dd581ef165024cfe50cae240bb910854229a4211a1",
+    "notes": "Demo manifest only. Desktop Chromium cannot run Wobkot; the portal UI falls back to a dry run."
+  },
+  "receiver": {
+    "enabled": true,
+    "protocol": "omaps4-http/1",
+    "baseUrl": "http://127.0.0.1:9022",
+    "healthPath": "/health",
+    "uploadPath": "/upload",
+    "bootPath": "/boot",
+    "chunkSizeBytes": 4096,
+    "requestTimeoutMs": 20000,
+    "readyPollMs": 4000,
+    "boot": true,
+    "statePath": "/state",
+    "stateTimeoutMs": 4000
+  },
+  "files": [
+    {
+      "id": "rootfs",
+      "role": "Root filesystem image (demo) \u00b7 only when the console image is missing",
+      "filename": "omarchy-ps4-rootfs.tar.xz",
+      "url": "tests/fixtures/demo-rootfs/demo-rootfs.part-00",
+      "targetPath": "/user/home/omarchy-ps4-rootfs.tar.xz",
+      "size": 9192,
+      "sha256": "8c674fd7902490fa5e0a88dd012605ba19091590f62fc0eebd24905ee2033e43",
+      "required": true,
+      "multipart": true,
+      "partSizeBytes": 4096,
+      "parts": [
+        {
+          "index": 0,
+          "name": "demo-rootfs.part-00",
+          "url": "tests/fixtures/demo-rootfs/demo-rootfs.part-00",
+          "offset": 0,
+          "size": 4096,
+          "sha256": "458944508fabbaa3fd369a6a1f7e8401a0200e2a819df7b243bd3930cf76b009"
+        },
+        {
+          "index": 1,
+          "name": "demo-rootfs.part-01",
+          "url": "tests/fixtures/demo-rootfs/demo-rootfs.part-01",
+          "offset": 4096,
+          "size": 4096,
+          "sha256": "4bc4d910786e6e621afa29a4c8646a9e118fb086cf0e9d72ebc37afd50364800"
+        },
+        {
+          "index": 2,
+          "name": "demo-rootfs.part-02",
+          "url": "tests/fixtures/demo-rootfs/demo-rootfs.part-02",
+          "offset": 8192,
+          "size": 1000,
+          "sha256": "daaa01b749163e1c060918348a84eee64bbc1d99af476c9b82a54eae91c1e683"
+        }
+      ],
+      "source": "demo mirror fixture",
+      "note": "Delivered first; 3 parts exercise offset-aware multi-part streaming and part verification."
+    },
+    {
+      "id": "kernel",
+      "role": "Linux kernel (demo)",
+      "filename": "demo-bzImage",
+      "url": "tests/fixtures/demo-bzImage",
+      "targetPath": "/data/linux/boot/bzImage",
+      "size": 10000,
+      "sha256": "1b27471c5b9504d77429fd657cfe932f44806d510ef7558479097262f92cd41c",
+      "required": true,
+      "note": "10 KB fixture split into chunks."
+    },
+    {
+      "id": "initramfs",
+      "role": "Installer initramfs (demo)",
+      "filename": "demo-initramfs.cpio.gz",
+      "url": "tests/fixtures/demo-initramfs.cpio.gz",
+      "targetPath": "/data/linux/boot/initramfs.cpio.gz",
+      "size": 8192,
+      "sha256": "c40e1fbc58d2faca291d04241609d915117bcb044c602e97454bde6917c80d91",
+      "required": true,
+      "note": "8 KB fixture split into two chunks."
+    },
+    {
+      "id": "bootargs",
+      "role": "Kernel command line (demo)",
+      "filename": "demo-bootargs.txt",
+      "url": "tests/fixtures/demo-bootargs.txt",
+      "targetPath": "/data/linux/boot/bootargs.txt",
+      "size": 62,
+      "sha256": "3cd92d9f9f264f1e67cc44cb7a5616a0cd16af80c0466f798fe06cffb738aa1d",
+      "required": true,
+      "note": "Tiny text fixture."
+    }
+  ],
+  "rootfs": {
+    "filename": "omarchy-ps4-rootfs.tar.xz",
+    "targetPath": "/user/home/omarchy-ps4-rootfs.tar.xz",
+    "size": 9192,
+    "sha256": "8c674fd7902490fa5e0a88dd012605ba19091590f62fc0eebd24905ee2033e43",
+    "multipart": true,
+    "partCount": 3,
+    "note": "Small multi-part demo fixture (3 parts: 4 KiB + 4 KiB + 1 KiB). Same chunked protocol as the 12 x 64 MiB mirror."
+  },
+  "fallback": {
+    "enabled": true,
+    "mode": "direct-write",
+    "notes": "Demo fallback unchanged."
+  },
+  "imageCheck": {
+    "path": "/user/home/omarchy-ps4.img",
+    "expectedSizeBytes": 68719476736,
+    "minValidBytes": 1073741824,
+    "missingPolicy": "unknown",
+    "policy": "auto",
+    "note": "auto: skip rootfs when /state image.valid=true, download rootfs first when invalid/missing. rootfs-first: always deliver rootfs first (deploy/upgrade latest image; requires boot-side reinstall for a valid old image). skip-rootfs: never download rootfs."
+  }
+}

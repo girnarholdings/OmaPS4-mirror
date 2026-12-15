@@ -1,0 +1,214 @@
+{
+  "schema": "omaps4-portal-manifest/1",
+  "id": "omaps4-v3-baikal-1402",
+  "release": "OmaPS4 v3 one-click portal",
+  "updated": "2026-12-15",
+  "target": {
+    "console": "PS4 fat CUH-1216A",
+    "soc": "Baikal",
+    "firmware": "14.02",
+    "firmwareHex": "1402",
+    "exploitChain": "WOBKOT_AFTERGLOW",
+    "chainId": 11,
+    "chainLabel": "Wobkot Afterglow"
+  },
+  "handoff": {
+    "mode": "bin",
+    "payloadPath": "payloads/omaps4-handoff.bin",
+    "label": "OmaPS4 raw .bin receiver payload (v0.3, /state + rootfs verified marker)",
+    "size": 11608,
+    "sha256": "15bc6ef76ba9f05ebc7689fd5b06dec7c21a8178757282dc44245f7efff3f08d",
+    "notes": "Raw .bin OmaPS4 receiver payload (MIT, loader task v0.3) run by Wobkot load_bin in a pthread. Exposes /health, /state (installed image + rootfs verified/sha256 + boot readiness), /upload and /boot on 127.0.0.1:9022; writes a verified sidecar marker after whole-file SHA-256 + atomic rename; returns after /boot so Wobkot calls jailbreakSuccess() and the portal starts the second-stage Linux loader."
+  },
+  "receiver": {
+    "enabled": true,
+    "protocol": "omaps4-http/1",
+    "baseUrl": "http://127.0.0.1:9022",
+    "healthPath": "/health",
+    "uploadPath": "/upload",
+    "bootPath": "/boot",
+    "chunkSizeBytes": 1048576,
+    "requestTimeoutMs": 45000,
+    "readyPollMs": 30000,
+    "boot": true,
+    "statePath": "/state",
+    "stateTimeoutMs": 4000
+  },
+  "files": [
+    {
+      "id": "rootfs",
+      "role": "Root filesystem image (v3 latest Head) \u00b7 only when the console image is missing or stale",
+      "filename": "omarchy-ps4-rootfs.tar.xz",
+      "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-00",
+      "targetPath": "/user/home/omarchy-ps4-rootfs.tar.xz",
+      "size": 602258820,
+      "sha256": "cf5927662512128a643efaa0e2e537b5051d71cd7d0b609dcd5ebe14a6c678a0",
+      "required": true,
+      "multipart": true,
+      "partSizeBytes": 67108864,
+      "parts": [
+        {
+          "index": 0,
+          "name": "omarchy-ps4-rootfs.tar.xz.part-00",
+          "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-00",
+          "offset": 0,
+          "size": 67108864,
+          "sha256": "e13be1f078fc9000e1d077b997bcf40bfc66d4ec10c476092fd5f53ddbfd7a32"
+        },
+        {
+          "index": 1,
+          "name": "omarchy-ps4-rootfs.tar.xz.part-01",
+          "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-01",
+          "offset": 67108864,
+          "size": 67108864,
+          "sha256": "317516d91824664ea605d435dc116e9f00601afccdea53c28f7bd84438f2053d"
+        },
+        {
+          "index": 2,
+          "name": "omarchy-ps4-rootfs.tar.xz.part-02",
+          "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-02",
+          "offset": 134217728,
+          "size": 67108864,
+          "sha256": "b611e4b02ccf675194c38a833a17a3082255cbd1aaeb303b859fd123cb6f76a4"
+        },
+        {
+          "index": 3,
+          "name": "omarchy-ps4-rootfs.tar.xz.part-03",
+          "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-03",
+          "offset": 201326592,
+          "size": 67108864,
+          "sha256": "f2742d275d22e5b3ae651973a84114ff010e23abad704265ec66676511c5e2c7"
+        },
+        {
+          "index": 4,
+          "name": "omarchy-ps4-rootfs.tar.xz.part-04",
+          "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-04",
+          "offset": 268435456,
+          "size": 67108864,
+          "sha256": "00669430618c0170b1f41ba2e645a5d71a87eb7e7aefffecfea9a70cfb6885e3"
+        },
+        {
+          "index": 5,
+          "name": "omarchy-ps4-rootfs.tar.xz.part-05",
+          "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-05",
+          "offset": 335544320,
+          "size": 67108864,
+          "sha256": "7b7c53f54865909942b42d1fa4de49371791a3f9c22d2eabac92778da0b1c055"
+        },
+        {
+          "index": 6,
+          "name": "omarchy-ps4-rootfs.tar.xz.part-06",
+          "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-06",
+          "offset": 402653184,
+          "size": 67108864,
+          "sha256": "87f61bd1078f2a55904aae7b6e99de7e65cf27346c68d88fcf0401862b23b6ed"
+        },
+        {
+          "index": 7,
+          "name": "omarchy-ps4-rootfs.tar.xz.part-07",
+          "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-07",
+          "offset": 469762048,
+          "size": 67108864,
+          "sha256": "4ab479fca200649ec61f417f7b737c95b4feed21002a6feb18835fdbf92d2522"
+        },
+        {
+          "index": 8,
+          "name": "omarchy-ps4-rootfs.tar.xz.part-08",
+          "url": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/omarchy-ps4-rootfs.tar.xz.part-08",
+          "offset": 536870912,
+          "size": 65387908,
+          "sha256": "4fb339e66ed111b7bcccba18b2cc35daadcabfe3365e5b4351e03118abf98f26"
+        }
+      ],
+      "source": "public mirror",
+      "note": "OmaPS4 v3 rootfs (v3-2026-12-15, Rust shell + branding/icons, Quickshell/Qt6 removed): 9 x 64 MiB mirror parts (last 65,387,908 B). Downloaded FIRST only when /state says the installed image is missing/invalid or the local archive/sidecar is stale vs this manifest. Part SHA-256 checked in browser; whole-image SHA-256 enforced by receiver before atomic rename; one 64 MiB part in memory at a time.",
+      "partCount": 9,
+      "mirrorBaseUrl": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/",
+      "version": "v3-2026-12-15",
+      "buildId": "omaps4-v3-2026-12-15",
+      "sourceCommit": "cb7a370+v3-wt-65c66777",
+      "builtAt": "2026-12-15T05:22:00Z",
+      "releaseTag": "rootfs-2026-12-15",
+      "releaseAsset": "https://github.com/girnarholdings/OmaPS4-mirror/releases/download/rootfs-2026-12-15/omarchy-ps4-rootfs.tar.xz"
+    },
+    {
+      "id": "kernel",
+      "role": "Known-good Linux kernel (boot task-12; QEMU 43/43)",
+      "filename": "bzImage",
+      "url": "files/bzImage",
+      "targetPath": "/data/linux/boot/bzImage",
+      "size": 17445888,
+      "sha256": "c820e78ecf171c4a4c8740f2c5c0540b4b8024e183ffa3655560ecda922ee2e8",
+      "required": true,
+      "note": "Known-good old kernel c820e78e from the rollback kit; same kernel handles install and boot (UFS write built in)."
+    },
+    {
+      "id": "initramfs",
+      "role": "OmaPS4 installer/upgrade initramfs (boot task-12)",
+      "filename": "initramfs.cpio.gz",
+      "url": "files/initramfs.cpio.gz",
+      "targetPath": "/data/linux/boot/initramfs.cpio.gz",
+      "size": 12836857,
+      "sha256": "c44fbbec3b8f85e5827af364a08f1ac8f62888dc24fa16308a0c9f32e9db9b50",
+      "required": true,
+      "note": "Boot task-12 initramfs (QEMU 43/43): sidecar-driven install/upgrade over a valid image, idempotent via /etc/omaps4-installed-rootfs, numeric progress."
+    },
+    {
+      "id": "bootargs",
+      "role": "OmaPS4 boot command line (boot task-12)",
+      "filename": "bootargs.txt",
+      "url": "files/bootargs.txt",
+      "targetPath": "/data/linux/boot/bootargs.txt",
+      "size": 254,
+      "sha256": "08ef65c7751195ea0e410562ef5257ac563d51443bf720ea36c60021309e7b8a",
+      "required": true,
+      "note": "Boot task-12 bootargs (254 B): known-good kernel params, OmaPS4 branding/upgrade options."
+    }
+  ],
+  "rootfs": {
+    "filename": "omarchy-ps4-rootfs.tar.xz",
+    "targetPath": "/user/home/omarchy-ps4-rootfs.tar.xz",
+    "size": 602258820,
+    "sizeBytes": 602258820,
+    "sha256": "cf5927662512128a643efaa0e2e537b5051d71cd7d0b609dcd5ebe14a6c678a0",
+    "multipart": true,
+    "partCount": 9,
+    "partSizeBytes": 67108864,
+    "mirrorBaseUrl": "https://raw.githubusercontent.com/girnarholdings/OmaPS4-mirror/main/rootfs/",
+    "mirrorRepo": "girnarholdings/OmaPS4-mirror",
+    "version": "v3-2026-12-15",
+    "buildId": "omaps4-v3-2026-12-15",
+    "sourceCommit": "cb7a370+v3-wt-65c66777",
+    "builtAt": "2026-12-15T05:22:00Z",
+    "releaseTag": "rootfs-2026-12-15",
+    "releaseAsset": "https://github.com/girnarholdings/OmaPS4-mirror/releases/download/rootfs-2026-12-15/omarchy-ps4-rootfs.tar.xz",
+    "acquisition": "Delivered FIRST only when /state says the console image is not valid and the rootfs archive is not current (verified sha/size), or when policy=rootfs-first forces the latest image. Otherwise skipped. Then boot files, then /boot.",
+    "note": "v3-2026-12-15 rootfs from latest Head + branding patch; 9 x 64 MiB chunks (602,258,820 B); one part in memory at a time; loader verifies whole-image SHA-256 and writes the .omaps4 sidecar before rename."
+  },
+  "loader": {
+    "path": "payloads/linux-2048mb-14.02.bin",
+    "filename": "linux-2048mb-14.02.bin",
+    "label": "PS4 Linux Payloads AIO 14.02",
+    "size": 538048,
+    "sha256": "f34b82691e6fa04f68af95e8be9d8b891109f054f0e85c1f8e7d579b6bcc0cdb",
+    "credit": "Third-party raw .bin kexec loader (PS4 Linux Payloads AIO); see THIRD_PARTY_NOTICES.md",
+    "notes": "Wobkot joins the receiver payload, then jailbreakSuccess() calls load_bin(loader.path) to start this 14.02 AIO loader, which reads /data/linux/boot/* and kexecs the kernel."
+  },
+  "fallback": {
+    "enabled": true,
+    "mode": "direct-write",
+    "notes": "If 127.0.0.1:9022 is unreachable, probe /user/home/omarchy-ps4.img with Wobkot fn.open/read (ext4 magic) to decide whether the rootfs is needed, stream rootfs parts one at a time when needed, write boot files, then start the Linux loader after the receiver exits on its 20 s idle timeout."
+  },
+  "imageCheck": {
+    "path": "/user/home/omarchy-ps4.img",
+    "expectedSizeBytes": 68719476736,
+    "minValidBytes": 1073741824,
+    "missingPolicy": "unknown",
+    "policy": "auto",
+    "note": "auto: skip rootfs when /state image.valid=true, download rootfs first when invalid/missing. rootfs-first: always deliver rootfs first (deploy/upgrade latest image; requires boot-side reinstall for a valid old image). skip-rootfs: never download rootfs."
+  },
+  "version": "v3-2026-12-15",
+  "buildId": "omaps4-v3-2026-12-15",
+  "sourceCommit": "cb7a370+v3-wt-65c66777",
+  "builtAt": "2026-12-15T05:22:00Z"
+}

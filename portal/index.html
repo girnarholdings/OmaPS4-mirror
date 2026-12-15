@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0f">
+  <title>OmaPS4 — One-click boot for PS4</title>
+  <meta name="description" content="OmaPS4 portal: one click on the PS4 browser runs Wobkot (MIT), starts the OmaPS4 loader, and streams the installer its boot files. No HEN, no FTP, nothing staged.">
+  <meta property="og:title" content="OmaPS4 — One-click boot for PS4">
+  <meta property="og:description" content="Omarchy, re-engineered for PlayStation 4. One click from OrbisOS to the installer.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/brand/social-card.png">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/icons/omaps4-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/icons/omaps4-192.png">
+  <meta name="application-name" content="OmaPS4">
+  <meta name="apple-mobile-web-app-title" content="OmaPS4">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-800.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Wobkot host optimization: warm the afterglow-only Wobkot modules before the click. -->
+  <link rel="preload" href="assets/js/wobkot-bridge.js" as="script">
+  <link rel="preload" href="src/wobkot/main.js" as="script">
+  <link rel="preload" href="src/wobkot/misc.js" as="script">
+  <link rel="preload" href="src/wobkot/ps4/impl.js" as="script">
+  <link rel="preload" href="src/wobkot/userland.js" as="script">
+  <link rel="preload" href="src/wobkot/kernel.js" as="script">
+  <link rel="preload" href="src/wobkot/ps4/afterglow.js" as="script">
+  <link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <!-- OmaPS4 UI icon sprite (pixel-OMA palette: green O + amber accent). -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false">
+    <symbol id="i-boot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.6 5.2 13.2h5.3L9.6 21.4 18.8 10.4h-5.4L13 2.6Z"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 7.6-1.7"/><circle cx="12" cy="15.8" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/><rect x="10" y="10" width="4" height="4" rx="0.8"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v10.5M7.8 10.2 12 14.4l4.2-4.2"/><path d="M4.5 16.5v2.2a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8v-2.2"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.2" cy="9.2" r="1.5"/><path d="m4.5 17.5 4.8-4.6 3.4 3.2 2.6-2.4 4.2 4"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h5M9.5 15.5h5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6.2c0 4.4 3.1 7.7 7.5 9.3 4.4-1.6 7.5-4.9 7.5-9.3V6L12 3Z"/><path d="m9 12 2.2 2.2L15.4 10"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.3"/><path d="m7 9 3 3-3 3M12.5 15H17"/></symbol>
+    <symbol id="i-receiver" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M7.5 12a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="15.5" r="2"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8 2.8 19.5h18.4L12 3.8Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r="0.8" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="OmaPS4 home">
+        <img class="brand-mark" src="assets/brand/omaps4-mark.svg" alt="" width="34" height="34">
+        <span class="brand-name">OmaPS4</span>
+      </a>
+      <div class="top-actions">
+        <span class="status-chip is-preview" id="device-chip">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span id="device-chip-text">Checking console…</span>
+        </span>
+        <button type="button" class="top-action" id="open-files"><svg class="icon" aria-hidden="true"><use href="#i-files" xlink:href="#i-files"></use></svg>Files</button>
+        <button type="button" class="top-action" id="open-privacy"><svg class="icon" aria-hidden="true"><use href="#i-shield" xlink:href="#i-shield"></use></svg>Privacy</button>
+        <button type="button" class="top-action" id="open-engine"><svg class="icon" aria-hidden="true"><use href="#i-terminal" xlink:href="#i-terminal"></use></svg>Engine</button>
+      </div>
+    </header>
+
+    <main id="main" class="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <img class="hero-logo" src="assets/brand/omaps4-logo.svg" alt="OmaPS4" width="1116" height="210">
+          <h1 id="hero-title">One click from OrbisOS to the OmaPS4 installer.</h1>
+          <p class="lead">OmaPS4 is Omarchy, re-engineered for PlayStation 4. One click runs Wobkot (MIT), checks whether the OmaPS4 image is already on the console, downloads the rootfs only if it is missing, then sends the known-good boot files and boots automatically — no HEN, no menu, nothing staged.</p>
+          <div class="cta-row">
+            <button type="button" class="btn btn-primary btn-boot" id="boot-btn">
+              <svg class="icon btn-icon" aria-hidden="true"><use href="#i-boot" xlink:href="#i-boot"></use></svg>
+              <span id="boot-btn-label">Boot OmaPS4</span>
+              <svg class="btn-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.75 9h10.5M9.75 4.5 14.25 9l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="btn btn-ghost" id="view-files-btn">See the file handoff</button>
+          </div>
+          <p class="hero-note" id="hero-note">Auto Wobkot → image check via GET /state → rootfs only if missing → known-good boot files → auto boot. Keep this page open.</p>
+          <ul class="hero-facts" aria-label="Target and approach">
+            <li>PS4 fat · CUH-1216A · Baikal</li>
+            <li>Firmware 14.02</li>
+            <li>Wobkot (MIT) · no HEN</li>
+            <li>Auto image check</li>
+          </ul>
+        </div>
+
+        <aside class="readiness" aria-labelledby="readiness-title">
+          <div class="readiness-head">
+            <h2 class="panel-title" id="readiness-title">Console check</h2>
+            <span class="panel-tag">Local only</span>
+          </div>
+          <dl class="spec-list">
+            <div><dt>Target</dt><dd>PS4 fat · CUH-1216A (Baikal)</dd></div>
+            <div><dt>Firmware</dt><dd id="check-fw">14.02</dd></div>
+            <div><dt>Exploit chain</dt><dd id="check-chain">Wobkot Afterglow</dd></div>
+          </dl>
+          <ul class="checks" id="checks">
+            <li class="check is-pending" data-check="console">
+              <span class="check-mark" aria-hidden="true"></span>
+              <div class="check-copy"><span class="check-title">PS4 browser</span><span class="check-detail">Checking this browser…</span></div>
+            </li>
+            <li class="check is-pending" data-check="firmware">
+              <span class="check-mark" aria-hidden="true"></span>
+              <div class="check-copy"><span class="check-title">Firmware 14.02</span><span class="check-detail">Waiting to read the console version…</span></div>
+            </li>
+            <li class="check is-pending" data-check="payload">
+              <span class="check-mark" aria-hidden="true"></span>
+              <div class="check-copy"><span class="check-title">Handoff payload</span><span class="check-detail">Reading release manifest…</span></div>
+            </li>
+            <li class="check is-pending" data-check="files">
+              <span class="check-mark" aria-hidden="true"></span>
+              <div class="check-copy"><span class="check-title">Boot files</span><span class="check-detail">Loading file manifest…</span></div>
+            </li>
+            <li class="check is-pending" data-check="image">
+              <span class="check-mark" aria-hidden="true"></span>
+              <div class="check-copy"><span class="check-title">Installed image</span><span class="check-detail">Checked at boot via loader /state — skips the 574 MB rootfs if present</span></div>
+            </li>
+            <li class="check is-pending" data-check="receiver">
+              <span class="check-mark" aria-hidden="true"></span>
+              <div class="check-copy"><span class="check-title">Loader receiver</span><span class="check-detail">Checked when Boot starts</span></div>
+            </li>
+          </ul>
+          <p class="readiness-foot">Everything above is checked locally in this page. No analytics, no accounts, no telemetry.</p>
+        </aside>
+      </section>
+
+      <section class="flow" aria-labelledby="flow-title">
+        <div class="flow-head">
+          <h2 id="flow-title">What happens after you press Boot</h2>
+          <p>The overlay shows every stage and where it stops. If the exploit fails, the page stays up with the engine log and a reload path.</p>
+        </div>
+        <ol class="flow-list">
+          <li>
+            <span class="flow-num" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-unlock" xlink:href="#i-unlock"></use></svg></span>
+            <div class="flow-copy">
+              <h3>Jailbreak</h3>
+              <p>Wobkot Afterglow (MIT) escapes OrbisOS and patches root credentials. No HEN, no WebKitty stage, no menu — the exploit starts by itself on click.</p>
+            </div>
+          </li>
+          <li>
+            <span class="flow-num" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-chip" xlink:href="#i-chip"></use></svg></span>
+            <div class="flow-copy">
+              <h3>Loader handoff + image check</h3>
+              <p>Wobkot runs the raw <code>.bin</code> receiver on a pthread. It listens on <code>127.0.0.1:9022</code> and reports <code>GET /state</code>: is <code>/user/home/omarchy-ps4.img</code> already valid, and is the rootfs archive complete?</p>
+            </div>
+          </li>
+          <li>
+            <span class="flow-num" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-install" xlink:href="#i-install"></use></svg></span>
+            <div class="flow-copy">
+              <h3>Files → auto boot</h3>
+              <p>If a valid image exists, the 574 MB rootfs download is skipped unless policy=rootfs-first; otherwise the 9-part rootfs downloads first. Known-good kernel, initramfs and bootargs follow, then <code>/boot</code> starts the installer automatically.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="handoff" id="files" aria-labelledby="files-title">
+        <div class="section-head">
+          <div>
+            <h2 id="files-title" tabindex="-1">Files delivered from this page</h2>
+            <p>The receiver checks <code>/user/home/omarchy-ps4.img</code> via <code>GET /state</code>. A valid installed image skips the 574 MB rootfs; otherwise the 9-part rootfs downloads first. The known-good boot files follow. Everything streams in chunks to the OmaPS4 loader on localhost; the browser never writes to console storage.</p>
+          </div>
+          <div class="section-tools">
+            <button type="button" class="btn btn-quiet btn-small" id="retry-files-btn">Check receiver</button>
+          </div>
+        </div>
+        <div class="files-error" id="files-error" hidden role="alert">
+          <span id="files-error-text">The release manifest could not be loaded.</span>
+          <button type="button" class="btn btn-ghost btn-small" id="retry-manifest">Retry</button>
+        </div>
+        <div class="file-table-wrap">
+          <table class="file-table" aria-describedby="delivery-summary">
+            <thead>
+              <tr>
+                <th scope="col">File</th>
+                <th scope="col">Size</th>
+                <th scope="col">Console destination</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="file-tbody">
+              <tr class="files-empty-row"><td colspan="4">Loading file manifest…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="handoff-note" id="delivery-summary">Loading file manifest…</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-meta">
+        <span>OmaPS4 v3 portal · MIT</span>
+        <span>Wobkot (MIT) · no HEN</span>
+        <span>Barlow typeface (OFL)</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="link-button" id="footer-privacy">Privacy</button>
+        <a href="../THIRD_PARTY_NOTICES.html">Licences &amp; notices</a>
+        <span class="footer-target">PS4 14.02 · Baikal · no telemetry</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Boot overlay -->
+  <div class="overlay boot-overlay" id="boot-overlay" hidden>
+    <section class="boot-panel" id="boot-panel" role="dialog" aria-modal="true" aria-labelledby="boot-title" aria-describedby="boot-sub" tabindex="-1">
+      <header class="boot-head">
+        <img class="boot-logo" src="assets/brand/omaps4-logo.svg" alt="OmaPS4" width="1116" height="210">
+        <div class="boot-head-right">
+          <span class="status-chip is-preview" id="boot-mode-chip-wrap">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span id="boot-mode-chip">PS4 14.02 · Baikal</span>
+          </span>
+          <span class="boot-elapsed tnum" id="boot-elapsed"></span>
+        </div>
+      </header>
+      <div class="boot-body">
+        <h2 id="boot-title">Starting OmaPS4</h2>
+        <p class="boot-sub" id="boot-sub">Keep this page open while the console moves from OrbisOS to the installer.</p>
+
+        <ol class="steps" id="boot-steps" aria-label="Boot sequence">
+          <li class="step is-queued" data-step="jailbreak">
+            <span class="step-node" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-unlock" xlink:href="#i-unlock"></use></svg></span>
+            <div class="step-copy">
+              <span class="step-name">Jailbreak</span>
+              <span class="step-detail" id="step-jailbreak-detail">Waiting to start</span>
+            </div>
+            <span class="step-state">Queued</span>
+          </li>
+          <li class="step is-queued" data-step="loader">
+            <span class="step-node" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-chip" xlink:href="#i-chip"></use></svg></span>
+            <div class="step-copy">
+              <span class="step-name">Loader handoff</span>
+              <span class="step-detail" id="step-loader-detail">Waiting for jailbreak</span>
+            </div>
+            <span class="step-state">Queued</span>
+          </li>
+          <li class="step is-queued" data-step="installer">
+            <span class="step-node" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-install" xlink:href="#i-install"></use></svg></span>
+            <div class="step-copy">
+              <span class="step-name">Installer</span>
+              <span class="step-detail" id="step-installer-detail">Waiting for loader</span>
+            </div>
+            <span class="step-state">Queued</span>
+          </li>
+        </ol>
+
+        <div class="progress-block">
+          <div class="progress-head">
+            <span class="progress-label" id="boot-progress-label">Starting</span>
+            <span class="progress-pct tnum" id="boot-progress-pct">0%</span>
+          </div>
+          <div class="progress-track" id="boot-progress" role="progressbar" aria-label="Boot progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="progress-fill" id="boot-progress-fill"></span>
+          </div>
+          <p class="progress-note" id="boot-progress-note">Preparing the boot sequence.</p>
+        </div>
+
+        <div class="image-state" id="image-state" hidden>
+          <span class="image-state-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-image" xlink:href="#i-image"></use></svg></span>
+          <div class="image-state-copy">
+            <span class="image-state-title" id="image-state-title">Checking the installed image</span>
+            <span class="image-state-detail" id="image-state-detail"></span>
+          </div>
+          <span class="image-badge" id="image-badge">Checking</span>
+        </div>
+
+        <div class="rootfs-panel" id="rootfs-panel" hidden>
+          <div class="rootfs-head">
+            <span class="rootfs-title"><svg class="icon" aria-hidden="true"><use href="#i-image" xlink:href="#i-image"></use></svg>Root filesystem image</span>
+            <span class="rootfs-badge" id="rootfs-badge">Queued</span>
+          </div>
+          <div class="rootfs-progress-row">
+            <span class="rootfs-pct tnum" id="rootfs-pct">0%</span>
+            <div class="rootfs-track"><span class="rootfs-fill" id="rootfs-fill"></span></div>
+          </div>
+          <p class="rootfs-note" id="rootfs-note">Delivered first so the installer has the image ready before the kernel boots.</p>
+        </div>
+
+        <div class="delivery-panel" id="boot-delivery" hidden>
+          <div class="delivery-head">
+            <span class="delivery-title">File handoff</span>
+            <span class="tnum" id="delivery-bytes">0 B / 0 B</span>
+          </div>
+          <ul class="delivery-list" id="delivery-list"></ul>
+        </div>
+
+        <div class="boot-error" id="boot-error" hidden role="alert">
+          <span class="boot-error-mark" aria-hidden="true"></span>
+          <div class="boot-error-copy">
+            <h3 id="boot-error-title"></h3>
+            <p id="boot-error-reason"></p>
+            <p class="boot-error-note" id="boot-error-note"></p>
+          </div>
+        </div>
+      </div>
+      <footer class="boot-actions">
+        <button type="button" class="btn btn-primary" id="boot-primary-action" hidden>Reload and try again</button>
+        <button type="button" class="btn btn-ghost" id="boot-engine-toggle">Show engine</button>
+        <button type="button" class="btn btn-quiet" id="boot-back">Minimise</button>
+        <button type="button" class="btn btn-quiet" id="boot-privacy">Privacy</button>
+      </footer>
+    </section>
+  </div>
+
+  <button type="button" class="boot-resume" id="boot-resume" hidden>
+    <span class="resume-dot" aria-hidden="true"></span>
+    <span id="boot-resume-text">Boot running — view</span>
+  </button>
+
+  <!-- Engine drawer -->
+  <div class="drawer-backdrop" id="engine-backdrop" hidden></div>
+  <aside class="engine-drawer" id="engine-drawer" role="dialog" aria-modal="true" aria-labelledby="engine-title" hidden>
+    <header class="drawer-head">
+      <div>
+        <h2 id="engine-title">Engine</h2>
+        <p>Raw Wobkot and handoff output from this page. It never leaves the console.</p>
+      </div>
+      <button type="button" class="btn btn-quiet btn-small" id="close-engine">Close</button>
+    </header>
+    <div class="engine-meta" id="engine-meta"></div>
+    <p class="engine-empty" id="engine-empty">No engine output yet. Press Boot OmaPS4 or Preview boot flow to start.</p>
+    <pre class="console" id="console" aria-label="Engine log"></pre>
+  </aside>
+
+  <!-- Privacy modal -->
+  <div class="overlay privacy-overlay" id="privacy-overlay" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title" aria-describedby="privacy-lead">
+      <header class="modal-head">
+        <div>
+          <h2 id="privacy-title">Privacy and engine escape</h2>
+          <p id="privacy-lead">OmaPS4 runs entirely in this browser page.</p>
+        </div>
+        <button type="button" class="btn btn-quiet btn-small" id="privacy-close" aria-label="Close privacy">Close</button>
+      </header>
+      <div class="modal-body">
+        <p>This portal has no analytics, accounts, cookies or telemetry. It does not send anything to us or any third party.</p>
+        <ul class="privacy-list">
+          <li>On load it fetches only the release manifest and static assets from this site. Nothing is sent to a server until you press Boot.</li>
+          <li>After you press Boot, it talks only to the OmaPS4 loader receiver on <code>127.0.0.1:9022</code> (<code>/health</code>, <code>/state</code>, <code>/upload</code>, <code>/boot</code>) and sends the files needed for this console.</li>
+          <li>The browser never writes files to console storage; the loader receives the bytes and owns the write.</li>
+          <li>The receiver checks <code>/user/home/omarchy-ps4.img</code> first. If it is a valid installed image, the 574 MB rootfs download is skipped. Only when the image is missing/invalid or the local archive/sidecar is stale does the portal fetch the rootfs first from the public mirror (girnarholdings/OmaPS4-mirror on raw.githubusercontent.com), 9 parts, one 64 MiB part in memory at a time.</li>
+          <li>Nothing is retained between visits except an optional local preference, if you set one. This build sets none.</li>
+        </ul>
+        <h3>Engine escape</h3>
+        <p><strong>Engine</strong> opens a drawer with the raw Wobkot log, detected browser, chain, payload path and receiver state. <strong>Show engine</strong> inside the boot overlay does the same without stopping the run. <strong>Minimise</strong> hides the overlay while a live boot continues; the <em>Boot running — view</em> button brings it back. <strong>Cancel preview</strong> stops a dry run, and <strong>Reload and try again</strong> is the recovery path after an error. Press Escape to close the topmost panel.</p>
+        <h3>Licences</h3>
+        <p>OmaPS4 portal code is MIT. Wobkot is MIT and is vendored under <code>src/wobkot/</code> with its licence (Afterglow-only subset: unused Lapse-chain modules are omitted to keep the shipped portal small). Barlow is OFL. WebKitty is AGPL-3.0 and was used only as a read-only reference for this build; no WebKitty UI or HEN code is shipped. See <a href="../THIRD_PARTY_NOTICES.html">Licences &amp; notices</a> for the full list.</p>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-primary" id="privacy-done">Done</button>
+      </footer>
+    </section>
+  </div>
+
+  <noscript>
+    <div class="noscript">OmaPS4 needs JavaScript enabled in the PS4 browser. Enable it and reload this page.</div>
+  </noscript>
+
+  <script src="assets/js/preflight.js"></script>
+  <script src="assets/js/transport.js"></script>
+  <script src="assets/js/wobkot-bridge.js"></script>
+  <script src="assets/js/portal.js"></script>
+</body>
+</html>

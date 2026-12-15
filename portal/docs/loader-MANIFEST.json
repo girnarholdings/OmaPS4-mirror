@@ -1,0 +1,172 @@
+{
+  "schema": "omaps4-loader-manifest/1",
+  "updated": "2026-12-15",
+  "target": {
+    "console": "PS4 fat CUH-1216A",
+    "soc": "Baikal",
+    "firmware": "14.02",
+    "exploitChain": "WOBKOT_AFTERGLOW",
+    "chainId": 11,
+    "noHEN": true
+  },
+  "receiver": {
+    "file": "dist/omaps4-handoff.bin",
+    "portalTarget": "payloads/omaps4-handoff.bin",
+    "size": 11608,
+    "sha256": "15bc6ef76ba9f05ebc7689fd5b06dec7c21a8178757282dc44245f7efff3f08d",
+    "mode": "raw-bin",
+    "entry": "Wobkot load_bin(payload_path) via sessionStorage.payload_path",
+    "bind": "127.0.0.1:9022",
+    "version": "0.2",
+    "idleBeforeMs": 20000,
+    "idleAfterMs": 45000,
+    "createsDirs": [
+      "/data/linux/boot",
+      "/user/home"
+    ],
+    "build": "gcc -Oz -flto -ffreestanding ...; zero relocations; entry _start at byte 0; +verified rootfs marker"
+  },
+  "loader": {
+    "file": "vendor/ps4-multiboot/linux-2048mb-14.02.bin",
+    "portalTarget": "payloads/linux-2048mb-14.02.bin",
+    "size": 538048,
+    "sha256": "f34b82691e6fa04f68af95e8be9d8b891109f054f0e85c1f8e7d579b6bcc0cdb",
+    "license": "GPL-2.0 wrapper (blue0x1 ps4-multiboot) + AGPL-3.0-bundled AIO loader (WebKitty); separate third-party asset",
+    "bootStage": "bridge jailbreakSuccess() -> global load_bin(loader path)"
+  },
+  "gateway": {
+    "baseUrl": "http://127.0.0.1:9022",
+    "protocol": "omaps4-http/1",
+    "healthPath": "/health",
+    "statePath": "/state",
+    "uploadPath": "/upload",
+    "bootPath": "/boot",
+    "allowedTargets": [
+      "/data/linux/boot/bzImage",
+      "/data/linux/boot/initramfs.cpio.gz",
+      "/data/linux/boot/bootargs.txt",
+      "/user/home/omarchy-ps4-rootfs.tar.xz",
+      "/user/home/ps4-mesa.tar.xz"
+    ]
+  },
+  "state": {
+    "path": "/state",
+    "method": "GET",
+    "cost": "O(1): lseek size + 2 bytes @1080 (ext4 magic 0x53ef) + 16 bytes @1144 (label); first 4 KiB sampled only for non-ext4; no full-file hashing",
+    "image": {
+      "path": "/user/home/omarchy-ps4.img",
+      "minValidBytes": 1073741824,
+      "validRule": "exists && size >= minValidBytes && ext4 magic 0x53ef @1080",
+      "states": [
+        "installed",
+        "unformatted",
+        "too_small",
+        "invalid",
+        "missing"
+      ]
+    },
+    "rootfs": {
+      "path": "/user/home/omarchy-ps4-rootfs.tar.xz",
+      "expectedSize": 793080268,
+      "markerPath": "/user/home/omarchy-ps4-rootfs.tar.xz.omaps4",
+      "markerFormat": "<64-hex-sha256>\\n<decimal-size>\\n (written only after receiver whole-file SHA-256 check + atomic rename)",
+      "fields": {
+        "exists": "bool",
+        "size": "bytes",
+        "expectedSize": "compiled legacy baseline",
+        "sizeMatches": "size==expectedSize",
+        "verified": "marker present and marker.size==archive size",
+        "sha256": "verified whole-file sha256 from marker, else empty",
+        "complete": "verified || sizeMatches"
+      },
+      "completeRule": "verified marker match OR exists && size == expectedSize (whole-file SHA-256 is checked on final /upload chunk before rename; no 793 MB hash in /state)"
+    },
+    "bootFiles": [
+      "/data/linux/boot/bzImage",
+      "/data/linux/boot/initramfs.cpio.gz",
+      "/data/linux/boot/bootargs.txt"
+    ],
+    "flags": {
+      "installNeeded": "!image.valid",
+      "rootfsNeeded": "!image.valid && !rootfs.complete",
+      "bootFilesReady": "all three boot files exist && size > 0",
+      "booted": "always false while /state is reachable (receiver exits after /boot)"
+    },
+    "portalPolicy": "/state after /health; image.valid -> skip rootfs, send boot files, /boot; else rootfs-first from public mirror, then boot files, /boot; /state error/404 -> rootfs-first (safe)",
+    "imageCheckPolicy": {
+      "portal": "imageCheck.policy=auto (default: skip rootfs when image.valid) | imageCheck.policy=rootfs-first (deploy/upgrade: force rootfs even when image.valid)",
+      "caveat": "image.valid means bootable ext4, not latest Head; /state cannot inspect ext4 contents"
+    }
+  },
+  "oneClickFlow": [
+    "Portal sets sessionStorage.payload_path=payloads/omaps4-handoff.bin and runs Wobkot Afterglow (chain 11, MIT); no HEN.",
+    "Wobkot load_bin runs dist/omaps4-handoff.bin on 127.0.0.1:9022.",
+    "Portal GET /health then GET /state. image.valid=true -> skip rootfs; else deliver 12-part rootfs from OmaPS4-mirror first.",
+    "Upload boot files to /data/linux/boot via POST /upload (1 MiB text/plain chunks, whole-file SHA-256 verified before atomic rename).",
+    "POST /boot -> receiver exits ~350ms -> Wobkot calls jailbreakSuccess() -> bridge load_bin(payloads/linux-2048mb-14.02.bin) -> AIO loader kexecs."
+  ],
+  "bootFilesV3KnownGood": {
+    "note": "v3 portal currently ships the known-good rollback kit until the kernel task approves a new set; the failed 3411/6c7aea set must not ship blind.",
+    "kernel": {
+      "source": "/tmp/omaps4-rollback-kit/bzImage",
+      "size": 17445888,
+      "sha256": "c820e78ecf171c4a4c8740f2c5c0540b4b8024e183ffa3655560ecda922ee2e8",
+      "target": "/data/linux/boot/bzImage"
+    },
+    "initramfs": {
+      "source": "/tmp/omaps4-rollback-kit/initramfs.cpio.gz",
+      "size": 12507801,
+      "sha256": "cd2711f7a2ef74b1022d80165281ecb4ec3f6d83b8410f793d706d1e88726949",
+      "target": "/data/linux/boot/initramfs.cpio.gz"
+    },
+    "bootargs": {
+      "source": "/tmp/omaps4-rollback-kit/bootargs.txt",
+      "size": 286,
+      "sha256": "a70febc97880782ded943c6b5275c348158c21a2cba12b78100cd10b47bfb6ee",
+      "target": "/data/linux/boot/bootargs.txt"
+    }
+  },
+  "kernelsHeldPendingKernelTask": {
+    "installKernelUfsWrite": {
+      "source": "/tmp/install-kernel-ufswrite/bzImage",
+      "size": 11670528,
+      "sha256": "3411141c4da6f86182f010f575f567a2b465ce23f5154242d1c8a9bef499e0e3"
+    },
+    "hardenedKernel": {
+      "source": "/home/kt/ps4-ui/ps4-multiboot/out-hardened-733/bzImage",
+      "size": 11670528,
+      "sha256": "dbcaf45d533b33f80ba0f89ff796cd1d190ab266a818702a2ca207e66d2b56e8"
+    },
+    "omaps4Initramfs": {
+      "source": "boot/dist/initramfs-omaps4.cpio.gz",
+      "size": 13303362,
+      "sha256": "a00803890acaa170ba65d17714943802df5cc5c31f9f103b385a198f4f18fd9c"
+    },
+    "omaps4Bootargs": {
+      "source": "boot/dist/bootargs.txt",
+      "size": 198,
+      "sha256": "ad2e99ab51ae10183b4e9d3bea526eaef44afc128b24659eb4c0890290cee3ce"
+    }
+  },
+  "rootfs": {
+    "source": "/home/kt/ps4-ui/OmaPS4/arch/out/omarchy-ps4-rootfs.tar.xz",
+    "targetPath": "/user/home/omarchy-ps4-rootfs.tar.xz",
+    "size": 793080268,
+    "sha256": "1d8d7ed2b3d0ff84096f621d72796a2276bc73b2d586f71a529c7460d43d7199",
+    "acquisition": "v3 portal: 12-part public mirror (girnarholdings/OmaPS4-mirror raw rootfs parts) FIRST only when /state image.valid is false; otherwise skipped. Fallback: installer Release download or LAN HTTP.",
+    "image": {
+      "path": "/user/home/omarchy-ps4.img",
+      "installedSizeOnConsole": 68719476736,
+      "label": "OMARCHY-PS4"
+    },
+    "staleWarning": "The 793,080,268 B archive at /home/kt/ps4-ui/OmaPS4/arch/out/omarchy-ps4-rootfs.tar.xz and all 12 /tmp/OmaPS4-mirror/rootfs parts are the old Nov-29 build (sha 1d8d7ed2\u2026; contains ./usr/bin/quickshell and .girnar/input/girnar-input, no rs/shell/girnar-shell-rs). The installed omarchy-ps4.img is also old Nov-29. Rebuild from latest repo Head (/tmp/omaps4-v3/repo: rs/shell, girnar-shell-rs.service, shell/art) plus /tmp/omaps4-v3/local-brand-uncommitted.patch (67 files; preserve), re-mirror parts, update portal manifest, and use imageCheck.policy=rootfs-first + boot/init reinstall-over-valid-image before calling this 'deploy latest Head'.",
+    "markerPath": "/user/home/omarchy-ps4-rootfs.tar.xz.omaps4",
+    "expectedSizeNote": "OMAPS4_ROOTFS_SIZE compile-time baseline 793080268; a rebuilt archive with a different size still shows rootfs.complete=true via the verified marker after upload"
+  },
+  "latestHead": {
+    "worktree": "/tmp/omaps4-v3/repo",
+    "shell": "Rust shell rs/shell + hyprland/girnar-shell-rs.service + shell/art (deployed via deploy-arch.sh); not old Quickshell/Python input",
+    "brandingPatch": "/tmp/omaps4-v3/local-brand-uncommitted.patch (67 files, no boot/loader overlap; preserve; apply to latest worktree when rebuilding rootfs)",
+    "rootfsDeploy": "rebuild rootfs from latest Head + branding patch, re-mirror 12 parts, update portal rootfs size/sha/parts, then portal imageCheck.policy=rootfs-first; boot/init (task-12) must support reinstall/overwrite over a valid old image"
+  }
+}

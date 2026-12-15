@@ -1,0 +1,13 @@
+# OmaPS4 boot/installer build 2026-12-15T05:10:55Z
+# fbui: OmaPS4-UI-fork (909fa469647d8c02)
+# kernel: old known-good 7.3.3-Strawberry-General-ThinLTO+ c820e78e (see config/release.env)
+c44fbbec3b8f85e5827af364a08f1ac8f62888dc24fa16308a0c9f32e9db9b50  dist/initramfs-omaps4.cpio.gz
+c0aa02ad369a29eff665d76bf82281dfe10c618f0e7df042efbf73a0586a94c9  dist/omaps4-progress
+8aee222cabaa2166811665c792a07c4ff0b3a78b5499a7d53eef1a9379cc3e12  dist/blockmap
+08ef65c7751195ea0e410562ef5257ac563d51443bf720ea36c60021309e7b8a  dist/bootargs.txt
+909fa469647d8c02b5caf4784ba9be80b38c9c5f3efa25983b7607b52b5d7745  dist/fbui-ui
+da9cb26b87cb748534f4ff5ef26e8d529f4b7cef0baa14d485a202f4440dd773  dist/ui-omaps4.rgba
+86f36fe3035f0f9f1d61c41f388effce02ad19de786c2b59b0d2dc661e97d120  dist/ui-omarchy.rgba
+f45496ca4a84ba8deeb1403cfeaed8f99690fe6d2de94ba0684ee6976e7e27bd  src/init
+97d2a43ed1d4985353f45eec38c6905cf2b9e42faede9798760d3eacedc82fbb  src/omaps4-progress.c
+34e8f950f339fc0b76be58236aa2c9edae10cccad985d11d717e36198898854f  src/blockmap.c

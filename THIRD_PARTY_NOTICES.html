@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third-party notices — OmaPS4</title>
+<meta name="description" content="Third-party licenses and attribution for OmaPS4: OmaPS4 code is MIT; WebKitty (AGPL-3.0), ps4-multiboot/boot init (GPL-2.0), Linux kernel (GPL-2.0) and other components keep their own licenses.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B0F">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/favicon-180.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .legal { padding: clamp(40px, 6vw, 72px) 0 72px; }
+  .legal h1 { font-size: clamp(32px, 4.6vw, 48px); max-width: 24ch; }
+  .legal h2 { font-size: clamp(24px, 3vw, 32px); margin-top: 48px; }
+  .legal h3 { font-size: 20px; margin-top: 28px; }
+  .legal p { color: var(--text-2); max-width: 76ch; margin: 14px 0; }
+  .legal a { color: var(--text); text-decoration-color: var(--accent); }
+  .legal .lede { font-size: clamp(19px, 2.2vw, 22px); line-height: 1.5; margin-top: 18px; }
+  .legal .tbl-wrap { margin: 22px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); }
+  .legal table { width: 100%; min-width: 1000px; border-collapse: collapse; font-size: 15px; }
+  .legal td:first-child { white-space: nowrap; }
+  .legal th, .legal td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .legal thead th { font: 600 12px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); background: var(--surface); }
+  .legal tbody tr:last-child td { border-bottom: 0; }
+  .legal code { font-size: 0.86em; }
+  .legal ul { margin: 14px 0; padding-left: 22px; color: var(--text-2); max-width: 76ch; }
+  .legal li { margin: 8px 0; }
+  .legal .note { border-left: 2px solid var(--accent); padding: 12px 16px; background: var(--surface); color: var(--text); max-width: 76ch; margin: 22px 0; }
+  .legal .back { display: inline-flex; align-items: center; gap: 8px; margin-top: 36px; font: 600 15px var(--sans); text-decoration: none; color: var(--text); }
+</style>
+</head>
+<body>
+<header class="nav">
+  <nav class="nav__in" aria-label="Site">
+    <a class="nav__brand" href="index.html"><img src="assets/brand/favicon-48.png" alt="" width="26" height="26" style="width:26px;height:26px;border-radius:6px">OMA<span class="os">PS4</span></a>
+    <a class="nav__cta" href="index.html" style="margin-left:auto">← Back to site</a>
+  </nav>
+</header>
+<main class="wrap legal">
+  <p class="eyebrow">Legal</p>
+  <h1>Third-party notices</h1>
+  <p class="lede">OmaPS4-authored code is MIT. Third-party components keep their own licenses — nothing here is relicensed as MIT.</p>
+  <div class="note">The MIT license in <a href="https://github.com/girnarholdings/OmaPS4/blob/main/LICENSE">LICENSE</a> applies to OmaPS4-authored material only. If you redistribute this repository or a build made from it, you must also comply with the licenses of the third-party components below. The canonical Markdown file is <a href="https://github.com/girnarholdings/OmaPS4/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</div>
+
+  <h2>Vendored in this repository</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Component</th><th>Location</th><th>Upstream</th><th>License</th><th>Notes / evidence</th></tr></thead>
+    <tbody>
+      <tr><td><b>OmaPS4 portal host (v2)</b></td><td><code>docs/portal/</code> (<code>index.html</code>, <code>assets/css/</code>, <code>assets/js/</code>, <code>config/</code>)</td><td>OmaPS4</td><td><b>MIT</b></td><td>Portal host, preflight and boot screen are OmaPS4-authored. Portal-local notices are kept at <code>docs/portal/THIRD_PARTY_NOTICES.md</code>; the portal bundles MIT Wobkot and SIL OFL 1.1 Barlow fonts.</td></tr>
+      <tr><td><b>Wobkot</b></td><td><code>docs/portal/src/wobkot/</code></td><td><a href="https://github.com/ufm42/wobkot">ufm42/wobkot</a></td><td><b>MIT</b></td><td><code>LICENSE.txt</code>, Copyright (c) 2026 ufm42; upstream README kept. Wobkot came from the WebKitty tree but is MIT on its own; the legacy WebKitty pages are not part of the v2 portal.</td></tr>
+      <tr><td><b>OmaPS4 portal boot artifacts</b></td><td><code>docs/portal/files/</code>, <code>docs/portal/payloads/</code></td><td>OmaPS4 + upstream</td><td><b>Mixed — not MIT as a bundle</b></td><td><code>omaps4-handoff.bin</code> (OmaPS4 loader, MIT), <code>bootargs.txt</code> (OmaPS4 config); <code>bzImage-ufswrite</code>, <code>bzImage-hardened</code> (Linux kernel, GPL-2.0-only); <code>initramfs-omaps4.cpio.gz</code> (OmaPS4 MIT additions + GPL-2.0 runtime: BusyBox, e2fsprogs, cryptsetup); <code>linux-2048mb-14.02.bin</code> (ps4-multiboot GPL-2.0 wrapper around PS4 Linux Payloads AIO; not MIT). Exact provenance and SHA-256: <code>docs/portal/THIRD_PARTY_NOTICES.md</code>.</td></tr>
+      <tr><td><b>Barlow</b></td><td><code>design/fonts-ttf/Barlow-*.ttf</code>, <code>docs/assets/fonts/barlow-*.woff2</code>, <code>docs/portal/assets/fonts/barlow-*.woff2</code></td><td><a href="https://github.com/jpt/barlow">jpt/barlow</a></td><td><b>SIL OFL 1.1</b></td><td><code>docs/assets/fonts/OFL-Barlow.txt</code>; the v2 portal also keeps <code>assets/fonts/OFL-Barlow.txt</code>.</td></tr>
+      <tr><td><b>JetBrains Mono</b></td><td><code>design/fonts-ttf/JetBrainsMono-*.ttf</code>, <code>docs/assets/fonts/jetbrains-mono-*.woff2</code></td><td><a href="https://www.jetbrains.com/lp/mono/">JetBrains</a></td><td><b>SIL OFL 1.1</b></td><td><code>docs/assets/fonts/OFL-JetBrainsMono.txt</code>.</td></tr>
+      <tr><td><b>BoltCast</b></td><td><code>rs/boltcast/</code> (git submodule)</td><td><a href="https://github.com/girnarholdings/boltcast">girnarholdings/boltcast</a></td><td><b>MIT</b></td><td>Declared MIT-licensed in <code>README.md</code>; licensed by its upstream repository.</td></tr>
+    </tbody>
+  </table></div>
+
+ <h2>Boot chain and runtime components (external)</h2>
+  <h2>Legacy components — not shipped in the v2 portal</h2>
+  <p>The earlier public tree vendored WebKitty and its payload/exploit assets under the legacy portal's webkitty directory. The v2 portal is clean-room MIT (OmaPS4 host + Wobkot) and ships none of that UI; the old directory is removed from the public tree and remains in git history. Their licenses and credits are retained:</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Legacy component</th><th>Upstream</th><th>License</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><b>WebKitty</b></td><td><a href="https://github.com/ArabPixel/WebKitty">ArabPixel/WebKitty</a> at commit <code>4d707c6</code></td><td><b>AGPL-3.0-or-later</b></td><td>Reference only; no WebKitty HTML/CSS/JS is shipped in v2. License text retained at <code>docs/portal/docs/WebKitty-AGPL-3.0.txt</code>.</td></tr>
+      <tr><td><b>nexHEN</b> (build 76)</td><td>nexHEN upstream</td><td><b>GPL-3.0</b></td><td>Legacy console chain / old portal payload; not shipped in the v2 portal.</td></tr>
+      <tr><td><b>GoldHEN</b> (2.4b18.x)</td><td><a href="https://github.com/GoldHEN/GoldHEN">GoldHEN/GoldHEN</a></td><td><b>GPL-3.0</b></td><td>Legacy HEN/recovery payload; not shipped in the v2 portal.</td></tr>
+      <tr><td><b>elfldr</b></td><td><a href="https://github.com/ps4-payload-dev/elfldr">ps4-payload-dev/elfldr</a></td><td><b>GPL-3.0-or-later</b></td><td>Per upstream source headers; not shipped in the v2 portal.</td></tr>
+      <tr><td><b>psfree-lapse fonts</b></td><td>Google / Red Hat (Arimo, Tinos, Cousine, Liberation)</td><td><b>SIL OFL 1.1</b></td><td>Were under the legacy WebKitty tree; not shipped in v2.</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>The public repository documents and installs these from upstream; they are not vendored OmaPS4 code and are not covered by the MIT license.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Component</th><th>Where it comes from</th><th>License</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><b>ps4-multiboot</b> (kernel/initramfs build)</td><td><a href="https://github.com/blue0x1/ps4-multiboot">blue0x1/ps4-multiboot</a> releases</td><td><b>GPL-2.0-only</b></td><td>Upstream <code>LICENSE</code> is GPL-2.0. The legacy OmaPS4 boot init (<code>boot-init</code>) is a fork of the ps4-multiboot implementation; its header states <code>GPL-2.0-only</code> and copyright (C) 2026 Chokri Hammedi (blue0x1). It remains GPL-2.0-only and is <b>not</b> relicensed as MIT. The v2 clean-room boot/installer init is separate OmaPS4 MIT code and does not copy it.</td></tr>
+      <tr><td><b>Linux kernel</b> (PS4 Strawberry build)</td><td><code>ps4-multiboot</code> releases / upstream kernel</td><td><b>GPL-2.0-only</b></td><td>The kernel and its in-tree components retain their licenses; see the kernel source tree.</td></tr>
+      <tr><td><b>PS4 Mesa / RADV</b></td><td><code>ps4-multiboot</code> releases (<code>ps4-mesa.tar.xz</code>)</td><td><b>Mesa MIT-style license and third-party licenses</b></td><td>External binary; see the Mesa source tree and its <code>LICENSES/</code> directory.</td></tr>
+      <tr><td><b>Omarchy</b></td><td><a href="https://omarchy.org">omarchy.org</a></td><td><b>MIT</b></td><td>Design/stack upstream; Copyright (c) David Heinemeier Hansson. OmaPS4 takes design and Hyprland-config inspiration from it; it is not a vendored copy.</td></tr>
+      <tr><td><b>Arch Linux packages</b></td><td>Arch repositories</td><td><b>Each package's own license</b></td><td>Installed separately: e.g. Hyprland (BSD-3-Clause), RetroArch (GPL-3.0), RetroArch cores (each core's upstream license), mpv (GPL-2.0-or-later / LGPL-2.1+), yt-dlp (Unlicense), curl (curl license), PipeWire (MIT), WirePlumber (MIT), foot (MIT), Firefox (MPL-2.0), BlueZ (GPL-2.0), systemd (LGPL-2.1-or-later), Mesa (MIT-style + third-party). Package metadata on the console is authoritative.</td></tr>
+      <tr><td><b>Tailscale</b></td><td>External</td><td><b>BSD-3-Clause</b></td><td>Optional remote-access tool; installed separately.</td></tr>
+      <tr><td><b>Legacy runtime chain</b></td><td>WebKitty (AGPL-3.0-or-later) → nexHEN (GPL-3.0) → AIO Linux loader → ps4-multiboot initramfs (GPL-2.0-only)</td><td><b>AGPL-3.0-or-later / GPL-3.0 / GPL-2.0-only</b></td><td>The existing console chain is kept working during the v2 rebuild. It is not MIT, and the v2 clean-room portal/loader/boot/ui code does not copy it.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>What is OmaPS4 MIT code</h2>
+  <ul>
+    <li>Portal host, loader/receiver, boot and installer init scripts, framebuffer UI, docs site, brand assets, and OmaPS4-authored Rust services in this repository — except the third-party items listed above.</li>
+    <li>The v2 clean-room rebuild (MIT portal with Wobkot, MIT loader/receiver, MIT boot and installer, MIT framebuffer UI) is OmaPS4-authored code under MIT. Wobkot stays MIT and keeps its <code>LICENSE.txt</code>; the old WebKitty, nexHEN, GoldHEN, elfldr and ps4-multiboot components are not relicensed and are not copied into it.</li>
+    <li><b>No GPL or AGPL code is relicensed as MIT.</b></li>
+  </ul>
+
+  <h2>Trademarks</h2>
+  <p>PlayStation, PS4 and DualShock are trademarks of Sony Interactive Entertainment Inc. OmaPS4 is an independent community project and is not affiliated with, sponsored by or endorsed by Sony Interactive Entertainment. Omarchy, Arch Linux, Hyprland, RetroArch, WebKitty, Wobkot and other names are trademarks or project names of their respective owners.</p>
+
+  <a class="back" href="index.html">← Back to OmaPS4</a>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="foot__brand" href="index.html"><img src="assets/brand/favicon-48.png" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">OMA<span class="os">PS4</span></a>
+    <p class="foot__meta">© 2026 girnarholdings · OmaPS4 code MIT · third-party components keep their own licenses<br>PlayStation and PS4 are trademarks of Sony Interactive Entertainment; OmaPS4 is not affiliated with or endorsed by Sony.</p>
+  </div>
+</footer>
+</body>
+</html>
