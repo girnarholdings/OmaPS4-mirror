@@ -1,8 +1,9 @@
 # Rootfs parts
 
 - Archive: `omarchy-ps4-rootfs.tar.xz`
-- Size: 793,080,268 bytes
-- SHA-256: `1d8d7ed2b3d0ff84096f621d72796a2276bc73b2d586f71a529c7460d43d7199`
-- Parts: 12 × 64 MiB (last part smaller).
+- Version: `v3-2026-12-15` (build `omaps4-v3-2026-12-15`, source `cb7a370+v3-wt-65c66777`)
+- Size: 602,258,820 bytes
+- SHA-256: `cf5927662512128a643efaa0e2e537b5051d71cd7d0b609dcd5ebe14a6c678a0`
+- Parts: 9 × 64 MiB (last part 65,387,908 bytes)
 
 Use `MANIFEST.json` for per-part offsets and hashes.
